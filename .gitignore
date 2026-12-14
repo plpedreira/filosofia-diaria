@@ -22,3 +22,17 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build e cache do TypeScript
+*.tsbuildinfo
+coverage
+
+# Variáveis de ambiente (mantém só o exemplo)
+.env
+.env.*
+!.env.example
+
+# Arquivos de agentes de IA / editores
+.codex/
+.claude/
+Thumbs.db
