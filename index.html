@@ -1,10 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>filosofia-diaria</title>
+    <meta
+      name="description"
+      content="Uma filosofia por dia, explicada com profundidade. Leia, reflita e guarde suas favoritas."
+    />
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121814" media="(prefers-color-scheme: dark)" />
+
+    <!-- Fontes: Fraunces nos títulos, Literata nos textos longos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap"
+    />
+
+    <!--
+      Aplica o tema antes do React carregar, para a página não piscar.
+      Ordem: escolha salva > preferência do sistema > claro.
+    -->
+    <script>
+      (function () {
+        var tema;
+        try {
+          tema = localStorage.getItem("filosofia-diaria:tema");
+        } catch (e) {}
+        if (tema !== "light" && tema !== "dark") {
+          tema = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.dataset.theme = tema;
+      })();
+    </script>
+
+    <title>Filosofia Diária</title>
   </head>
   <body>
     <div id="root"></div>

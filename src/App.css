@@ -1,149 +1,25 @@
 /* =========================
-   Base
-========================= */
-
-:root {
-  font-family: Inter, system-ui, sans-serif;
-  color: #f5f5f5;
-  background: #0d0d0f;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-button {
-  font-family: inherit;
-}
-
-
-/* =========================
-   Layout
+   LAYOUT DAS PÁGINAS
+   Toda página usa .app (espaçamento) + .main (largura de leitura).
 ========================= */
 
 .app {
   min-height: 100vh;
-  padding: 40px 20px;
-}
+  padding: 56px 20px 80px;
 
-.header {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.header h1 {
-  margin: 0 0 10px;
-  font-size: 42px;
-}
-
-.header p {
-  margin: 0;
-  color: #999;
-  font-size: 16px;
+  animation: pageIn 0.4s ease both;
 }
 
 .main {
   width: 100%;
-  max-width: 800px;
+  max-width: var(--content-width);
   margin: 0 auto;
 }
 
-
-/* =========================
-   Navbar
-========================= */
-
-.navbar {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  padding: 20px;
-  margin-bottom: 40px;
-  border-bottom: 1px solid #292930;
-}
-
-.navbar a {
-  color: #b8b8c0;
-  text-decoration: none;
-  font-size: 16px;
-  transition: color 0.2s ease;
-}
-
-.navbar a:hover {
-  color: #ffffff;
-}
-
-
-/* =========================
-   Actions / Buttons
-========================= */
-
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.actions button {
-  padding: 12px 20px;
-  border: 1px solid #33333d;
-  border-radius: 10px;
-  background: #202027;
-  color: #f5f5f5;
-  font-size: 15px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.actions button:hover {
-  background: #2a2a33;
-  transform: translateY(-2px);
-}
-
-.favorite-button {
-  border-color: #8b5cf6 !important;
-}
-
-.favorite-button:hover {
-  background: #8b5cf6 !important;
-}
-
-
-/* =========================
-   Notifications
-========================= */
-
-.notification {
-  position: fixed;
-  top: 25px;
-  right: 25px;
-  z-index: 1000;
-
-  padding: 14px 20px;
-  border-radius: 12px;
-
-  background: #202027;
-  border: 1px solid #8b5cf6;
-
-  color: #f5f5f5;
-  font-size: 15px;
-
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-
-  animation: notificationIn 0.25s ease;
-}
-
-@keyframes notificationIn {
+@keyframes pageIn {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(6px);
   }
 
   to {
@@ -154,78 +30,506 @@ button {
 
 
 /* =========================
-   Favorites Page
+   HEADER DA HOME
 ========================= */
 
-.favorites-page {
-  min-height: 100vh;
-  padding: 40px 20px;
+.header {
+  margin-bottom: 44px;
+  text-align: center;
 }
 
-.favorites-page .main {
-  max-width: 900px;
-  margin: 0 auto;
+.header__date {
+  display: inline-block;
+
+  margin-bottom: 14px;
+
+  color: var(--earth);
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.favorites-page h1 {
-  margin: 0 0 30px;
-  font-size: 36px;
+.header h1 {
+  margin: 0 0 10px;
+
+  font-size: clamp(38px, 7vw, 56px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.header p {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-family: var(--font-reading);
+  font-size: 18px;
+  font-style: italic;
 }
 
 
 /* =========================
-   Favorite Cards
+   NAVBAR
 ========================= */
 
-.favorites-page .philosophy-card {
-  padding: 25px 30px;
-  margin-bottom: 20px;
-  box-shadow: none;
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 14px max(20px, calc((100% - 1080px) / 2));
+
+  border-bottom: 1px solid var(--border);
+
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
 }
 
-.favorites-page .philosophy-card h2 {
-  font-size: 28px;
-  margin: 8px 0 14px;
+.navbar a {
+  position: relative;
+
+  color: var(--text-muted);
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition: color 0.2s ease;
 }
 
-.favorites-page .philosophy-card .resume {
+.navbar .navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--text);
+
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.navbar__logo .logo {
+  color: var(--accent);
+}
+
+.navbar__logo .logo__ground {
+  color: var(--earth);
+}
+
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Sublinhado que cresce do centro */
+.navbar__links a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+
+  width: 100%;
+  height: 2px;
+
+  border-radius: 2px;
+
+  background: var(--accent);
+
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.navbar__links a:hover,
+.navbar__links a.active {
+  color: var(--text);
+}
+
+.navbar__links a:hover::after,
+.navbar__links a.active::after {
+  transform: scaleX(1);
+}
+
+/* Contador de favoritos */
+.favorite-count {
+  display: inline-grid;
+  place-items: center;
+
+  min-width: 18px;
+  height: 18px;
+
+  padding: 0 5px;
+  margin-left: 6px;
+
+  border-radius: var(--radius-pill);
+
+  background: var(--accent);
+  color: var(--on-accent);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Botão de tema (sol / lua) */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--surface);
+  color: var(--text-muted);
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+
+  transform: rotate(-15deg);
+}
+
+
+/* =========================
+   BOTÕES DE AÇÃO
+========================= */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 26px;
+}
+
+.actions button {
+  padding: 12px 22px;
+
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.actions button:hover {
+  border-color: var(--accent-soft);
+
+  transform: translateY(-2px);
+}
+
+/* Favoritar: botão principal, verde musgo */
+.actions .favorite-button {
+  border-color: var(--accent);
+
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.actions .favorite-button:hover {
+  border-color: var(--accent-strong);
+
+  background: var(--accent-strong);
+}
+
+/* Já favoritada: fica "vazado", para mostrar o estado */
+.actions .favorite-button[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--accent-strong);
+}
+
+.actions .favorite-button[aria-pressed="true"]:hover {
+  background: var(--surface-hover);
+}
+
+/* Botão com cara de link (ex.: "Voltar para a filosofia de hoje") */
+.link-button {
+  display: block;
+
+  margin: 18px auto 0;
+  padding: 6px 8px;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.link-button:hover {
+  color: var(--accent);
+}
+
+
+/* =========================
+   NOTIFICAÇÃO (TOAST)
+========================= */
+
+.notification {
+  position: fixed;
+  top: 80px; /* abaixo da navbar fixa */
+  right: 25px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  max-width: calc(100vw - 40px);
+  padding: 12px 14px 12px 16px;
+
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-size: 15px;
+
+  box-shadow: var(--shadow-md);
+
+  animation: notificationIn 0.3s ease;
+}
+
+.notification > span:first-child {
+  color: var(--accent);
+}
+
+.notification--neutral {
+  border-left-color: var(--earth);
+}
+
+.notification--neutral > span:first-child {
+  color: var(--earth);
+}
+
+.notification button {
+  margin-left: 4px;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.notification button:hover {
+  color: var(--text);
+}
+
+@keyframes notificationIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   TÍTULO DE PÁGINA (Favoritos, Sobre)
+========================= */
+
+.page-heading {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+
+.page-heading h1 {
+  margin: 8px 0 10px;
+
+  font-size: clamp(36px, 6vw, 48px);
+  letter-spacing: -0.02em;
+}
+
+.page-heading p {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-family: var(--font-reading);
   font-size: 17px;
-  margin-bottom: 16px;
-}
-
-.favorites-page .philosophy-card .text {
-  font-size: 16px;
+  font-style: italic;
   line-height: 1.6;
 }
 
+.eyebrow,
+.tag {
+  color: var(--earth);
 
-/* =========================
-   About
-========================= */
-
-.about {
-  max-width: 800px;
-  margin: 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
+
+/* =========================
+   FAVORITOS
+========================= */
+
+.favorites-list {
+  display: grid;
+  gap: 18px;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+
+  padding: 56px 28px;
+
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+
+  background: var(--surface);
+
+  text-align: center;
+}
+
+.empty-state > span {
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+
+  background: var(--accent-bg);
+  color: var(--accent);
+
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+
+.empty-state h2 {
+  margin: 20px 0 10px;
+
+  font-size: 26px;
+}
+
+.empty-state p {
+  max-width: 460px;
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-family: var(--font-reading);
+  line-height: 1.7;
+}
+
+.empty-state a {
+  margin-top: 26px;
+  padding: 12px 22px;
+
+  border-radius: var(--radius-pill);
+
+  background: var(--accent);
+  color: var(--on-accent);
+
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.empty-state a:hover {
+  background: var(--accent-strong);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   SOBRE
+========================= */
+
 .about section {
-  padding: 30px;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
+  padding: 34px;
 
-  border: 1px solid #292930;
-  border-radius: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 
-  background: #17171c;
+  background: var(--surface);
+
+  box-shadow: var(--shadow-sm);
+}
+
+/* Primeira seção: um leve verde, como luz filtrada pelas folhas */
+.about section:first-child {
+  background: linear-gradient(
+    150deg,
+    var(--accent-bg),
+    var(--surface) 65%
+  );
 }
 
 .about h1,
 .about h2 {
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .about h1 {
-  font-size: 32px;
+  font-size: 36px;
+  letter-spacing: -0.02em;
 }
 
 .about h2 {
@@ -233,53 +537,172 @@ button {
 }
 
 .about p {
-  color: #d8d8df;
+  margin: 0;
+
+  color: var(--text-soft);
+
+  font-family: var(--font-reading);
   font-size: 17px;
   line-height: 1.8;
 }
 
+.about p + p {
+  margin-top: 16px;
+}
 
-/* =========================
-   Social Links
-========================= */
+.about .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Lista de funcionalidades */
+.feature-list {
+  display: grid;
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.feature-list li {
+  position: relative;
+
+  padding-left: 28px;
+
+  color: var(--text-soft);
+
+  font-family: var(--font-reading);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Uma folhinha no lugar do marcador */
+.feature-list li::before {
+  content: "";
+
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+
+  width: 12px;
+  height: 12px;
+
+  border-radius: 0 70% 0 70%;
+
+  background: var(--accent-soft);
+}
+
+/* "Etiquetas" das tecnologias */
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 22px 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.tech-list li {
+  padding: 6px 13px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+
+  background: var(--surface-raised);
+  color: var(--text-muted);
+
+  font-size: 14px;
+}
 
 .social-links {
   display: flex;
   gap: 12px;
-  margin-top: 25px;
+
+  margin-top: 26px;
 }
 
 .social-links a {
-  padding: 10px 16px;
+  padding: 10px 18px;
 
-  border-radius: 10px;
-  border: 1px solid #33333d;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
 
-  background: #202027;
+  background: var(--surface);
+  color: var(--text);
 
-  color: #f5f5f5;
+  font-weight: 500;
   text-decoration: none;
 
-  transition: 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .social-links a:hover {
-  background: #2a2a33;
+  border-color: var(--accent);
+  color: var(--accent);
+
   transform: translateY(-2px);
 }
 
 
 /* =========================
-   Responsive
+   MOBILE
 ========================= */
 
 @media (max-width: 600px) {
+  .app {
+    padding: 36px 16px 60px;
+  }
+
+  .header {
+    margin-bottom: 30px;
+  }
+
+  .navbar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .navbar a {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .navbar .navbar__logo {
+    font-size: 16px;
+    gap: 8px;
+  }
+
+  .navbar__right,
+  .navbar__links {
+    gap: 14px;
+  }
+
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
   .about section {
-    padding: 25px 20px;
+    padding: 26px 20px;
   }
 
   .about h1 {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   .social-links {
@@ -291,9 +714,27 @@ button {
   }
 
   .notification {
-    top: 15px;
+    top: 66px;
     left: 15px;
     right: 15px;
-    text-align: center;
+  }
+}
+
+
+/* =========================
+   CELULARES PEQUENOS
+   Abaixo de 480px o logo fica em cima e os links embaixo
+========================= */
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 12px 16px 12px;
+  }
+
+  .notification {
+    top: 104px;
   }
 }

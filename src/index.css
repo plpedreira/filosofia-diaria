@@ -1,13 +1,154 @@
+/* =========================
+   TEMA
+   Paleta inspirada na natureza: papel, musgo, folha e argila.
+   O modo claro é o padrão; o escuro é uma "floresta à noite".
+   Toda cor do site vem destas variáveis.
+========================= */
+
 :root {
-  font-family: Arial, sans-serif;
-  color: #222;
-  background: #f0eee8;
+  /* Fundo e superfícies */
+  --bg: #f3efe6;
+  --bg-accent: #e7eadc;
+  --surface: #fbf9f3;
+  --surface-raised: #f1ede2;
+  --surface-hover: #e9e4d6;
+
+  /* Bordas */
+  --border: #e0d9c8;
+  --border-strong: #cfc6b1;
+
+  /* Texto */
+  --text: #1f2a22;
+  --text-soft: #34413a;
+  --text-muted: #66705f;
+
+  /* Destaques */
+  --accent: #3f6b4f;          /* verde musgo */
+  --accent-strong: #2f553d;
+  --accent-soft: #5f8a68;
+  --accent-bg: #e1eadb;
+  --on-accent: #f8f6ef;
+  --earth: #96552f;           /* argila, para detalhes */
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(60, 52, 30, 0.06);
+  --shadow-md: 0 14px 40px -18px rgba(60, 52, 30, 0.28);
+
+  /* Formas */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --content-width: 760px;
+
+  /* Tipografia */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-reading: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-family: var(--font-ui);
+
+  color: var(--text);
+  background: var(--bg);
+
+  color-scheme: light;
+}
+
+/* Floresta à noite */
+:root[data-theme="dark"] {
+  --bg: #121814;
+  --bg-accent: #18221b;
+  --surface: #1a221d;
+  --surface-raised: #212b24;
+  --surface-hover: #29352d;
+
+  --border: #2a362e;
+  --border-strong: #38463c;
+
+  --text: #ebe7dc;
+  --text-soft: #d3d0c4;
+  --text-muted: #9fa89c;
+
+  --accent: #8fbf98;
+  --accent-strong: #a9d1b0;
+  --accent-soft: #7aa883;
+  --accent-bg: #223228;
+  --on-accent: #102016;
+  --earth: #d39a6e;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 18px 45px -20px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+
+/* =========================
+   BASE
+========================= */
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  /* Uma luz suave no topo, como sol entre as folhas */
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      var(--bg-accent),
+      transparent 70%
+    ),
+    var(--bg);
+  background-attachment: fixed;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 #root {
   min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: var(--accent-bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Respeita quem pediu ao sistema menos animação */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,73 +1,236 @@
+/* =========================
+   PHILOSOPHY CARD
+   Pensado como uma página de livro: papel claro, serifa e bastante ar.
+========================= */
+
 .philosophy-card {
-  padding: 40px;
-  border-radius: 20px;
-  background: #17171c;
-  border: 1px solid #292930;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  position: relative;
+
+  padding: 48px 52px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--surface);
+
+  box-shadow: var(--shadow-md);
+}
+
+/* Etiqueta centralizada com folhinhas dos dois lados */
+.philosophy-card .tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.philosophy-card .tag::before,
+.philosophy-card .tag::after {
+  content: "";
+
+  width: 22px;
+  height: 1px;
+
+  background: currentColor;
+
+  opacity: 0.5;
 }
 
 .philosophy-card h2 {
-  font-size: 36px;
-  margin: 10px 0 20px;
+  margin: 14px 0 14px;
+
+  font-size: clamp(34px, 5vw, 44px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+
   text-align: center;
 }
 
-.resume {
-  font-size: 21px;
+.philosophy-card .resume {
+  margin: 0 auto 32px;
+  max-width: 520px;
+
+  color: var(--accent);
+
+  font-family: var(--font-reading);
+  font-size: 20px;
   font-style: italic;
+  line-height: 1.5;
+
   text-align: center;
-  color: #b8b8c0;
-  margin-bottom: 28px;
 }
 
-.text {
+.philosophy-card .text {
+  color: var(--text-soft);
+
+  font-family: var(--font-reading);
   font-size: 18px;
-  line-height: 1.8;
-  color: #d8d8df;
+  line-height: 1.85;
 }
+
+.philosophy-card .text p {
+  margin: 0;
+}
+
+.philosophy-card .text p + p {
+  margin-top: 1.1em;
+}
+
+/* Letra capitular no primeiro parágrafo do card grande */
+.philosophy-card:not(.philosophy-card--compact) .text p:first-child::first-letter {
+  float: left;
+
+  margin: 6px 10px 0 0;
+
+  color: var(--accent);
+
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  font-weight: 600;
+  line-height: 0.8;
+}
+
 
 /* =========================
-   Favorites Page
+   "LER TEXTO COMPLETO" (<details> nativo do HTML)
 ========================= */
 
-.favorites-page {
-  min-height: 100vh;
-  padding: 40px 20px;
+.read-more summary {
+  width: fit-content;
+
+  color: var(--accent);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
 }
 
-.favorites-page .main {
-  max-width: 900px;
-  margin: 0 auto;
-
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.read-more summary:hover {
+  color: var(--accent-strong);
 }
 
-.favorites-page h1 {
-  margin: 0 0 10px;
-  font-size: 36px;
-}
-
-
-/* Cards dos favoritos */
-
-.favorites-page .philosophy-card {
-  padding: 25px 30px;
-  box-shadow: none;
-}
-
-.favorites-page .philosophy-card h2 {
-  font-size: 28px;
-  margin: 8px 0 14px;
-}
-
-.favorites-page .philosophy-card .resume {
-  font-size: 17px;
+.read-more[open] summary {
   margin-bottom: 16px;
 }
 
-.favorites-page .philosophy-card .text {
+
+/* =========================
+   RODAPÉ DO CARD (ações extras)
+========================= */
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 22px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border);
+}
+
+.remove-button {
+  padding: 9px 16px;
+
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.remove-button:hover {
+  border-color: var(--earth);
+  color: var(--earth);
+}
+
+
+/* =========================
+   VARIANTE COMPACTA (lista de favoritos)
+   Alinhada à esquerda, que lê melhor numa lista.
+========================= */
+
+.philosophy-card--compact {
+  padding: 26px 30px;
+
+  box-shadow: var(--shadow-sm);
+
+  transition: border-color 0.2s ease;
+}
+
+.philosophy-card--compact:hover {
+  border-color: var(--border-strong);
+}
+
+.philosophy-card--compact .tag {
+  justify-content: flex-start;
+}
+
+.philosophy-card--compact .tag::before,
+.philosophy-card--compact .tag::after {
+  display: none;
+}
+
+.philosophy-card--compact h2 {
+  margin: 8px 0 8px;
+
+  font-size: 28px;
+  text-align: left;
+}
+
+.philosophy-card--compact .resume {
+  margin: 0 0 16px;
+  max-width: none;
+
+  font-size: 17px;
+  text-align: left;
+}
+
+.philosophy-card--compact .text {
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .philosophy-card {
+    padding: 32px 22px;
+  }
+
+  .philosophy-card .resume {
+    font-size: 18px;
+  }
+
+  .philosophy-card .text {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .philosophy-card--compact {
+    padding: 22px;
+  }
+
+  .philosophy-card--compact h2 {
+    font-size: 24px;
+  }
+
+  .card-footer {
+    justify-content: stretch;
+  }
+
+  .remove-button {
+    width: 100%;
+  }
 }
