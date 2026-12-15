@@ -1,6 +1,7 @@
 import { lote1 } from "./lote-1.js";
 import { lote2 } from "./lote-2.js";
 import { lote3 } from "./lote-3.js";
+import { lote4 } from "./lote-4.js";
 
 export type { PhilosophySeed } from "./tipos.js";
 
@@ -8,4 +9,4 @@ export type { PhilosophySeed } from "./tipos.js";
 // "filosofia do dia": a primeira é a ordem 1, a segunda a ordem 2...
 // Para acrescentar um lote novo, crie o arquivo lote-N.ts e coloque-o
 // no fim desta lista, assim a sequência das antigas não muda.
-export const philosophies = [...lote1, ...lote2, ...lote3];
+export const philosophies = [...lote1, ...lote2, ...lote3, ...lote4];
