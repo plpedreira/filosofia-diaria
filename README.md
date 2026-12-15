@@ -128,7 +128,7 @@ A API do projeto fica na pasta [`filosofia-api`](filosofia-api), com README pró
 - [x] API REST com Node.js, TypeScript e Fastify
 - [x] Banco PostgreSQL com Prisma
 - [x] Docker para o banco de dados
-- [ ] Coleção com 365 filosofias, uma para cada dia do ano
+- [x] Coleção com 365 filosofias, uma para cada dia do ano
 - [ ] Cadastro, login e favoritos por usuário
 - [x] Frontend consumindo a API em vez dos dados estáticos
 - [ ] Explicações com inteligência artificial
