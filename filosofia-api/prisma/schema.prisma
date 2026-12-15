@@ -1,0 +1,60 @@
+// Schema do banco: cada "model" vira uma tabela no PostgreSQL.
+// Depois de mudar este arquivo, rode `npm run db:migrate`.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Philosophy {
+  // Mesmo id de texto usado no frontend (ex.: "amor-fati")
+  id              String     @id
+  // Posição na sequência da "filosofia do dia" (1, 2, 3...)
+  ordem           Int        @unique
+  titulo          String
+  resumo          String
+  texto           String
+  // Escola ou tradição (ex.: "Estoicismo", "Filosofia chinesa")
+  corrente        String
+  // Pensador mais ligado à ideia. Opcional: alguns conceitos não têm um autor só
+  autor           String?
+  // Nome do artigo na Wikipedia em português, usado no "saiba mais"
+  wikipediaTitulo String?
+  criadoEm        DateTime   @default(now())
+
+  favoritos Favorite[]
+
+  @@map("philosophies")
+}
+
+// User e Favorite já ficam prontos aqui, mas só entram em uso
+// nas etapas de login e favoritos.
+model User {
+  id        String   @id @default(uuid())
+  nome      String
+  email     String   @unique
+  senhaHash String
+  criadoEm  DateTime @default(now())
+
+  favoritos Favorite[]
+
+  @@map("users")
+}
+
+model Favorite {
+  userId       String
+  philosophyId String
+  criadoEm     DateTime @default(now())
+
+  // Se o usuário ou a filosofia for apagado, os favoritos ligados somem junto
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  philosophy Philosophy @relation(fields: [philosophyId], references: [id], onDelete: Cascade)
+
+  // A dupla é a chave: o mesmo usuário não favorita a mesma filosofia duas vezes
+  @@id([userId, philosophyId])
+  @@map("favorites")
+}

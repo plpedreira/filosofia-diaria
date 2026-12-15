@@ -103,15 +103,23 @@ Como a navegação usa rotas no navegador (`/favoritos`, `/sobre`), o servidor p
 - **Vercel:** `vercel.json` reescreve qualquer caminho para `/index.html`.
 - **Netlify:** `public/_redirects` (copiado para `dist/` no build) faz o mesmo com a linha `/* /index.html 200`.
 
+## Backend (`filosofia-api/`)
+
+A API do projeto fica na pasta [`filosofia-api`](filosofia-api), com README próprio explicando como rodar.
+
+- Node.js, TypeScript e Fastify
+- PostgreSQL com Prisma, rodando no Docker
+- Filosofias guardadas no banco, com corrente, autor e um "saiba mais" puxado da Wikipedia em português
+- Rotas: `/philosophies`, `/philosophies/today`, `/philosophies/:id` e `/philosophies/:id/saiba-mais`
+
 ## Próximos passos
 
-O frontend está completo. A próxima fase transforma o projeto em uma aplicação fullstack:
-
-- [ ] API REST com Node.js, TypeScript e Fastify
-- [ ] Banco PostgreSQL com Prisma
+- [x] API REST com Node.js, TypeScript e Fastify
+- [x] Banco PostgreSQL com Prisma
+- [x] Docker para o banco de dados
+- [ ] Coleção com 365 filosofias, uma para cada dia do ano
 - [ ] Cadastro, login e favoritos por usuário
-- [ ] Filosofias vindas do banco, sem precisar alterar o frontend
-- [ ] Docker para o ambiente de desenvolvimento
+- [ ] Frontend consumindo a API em vez dos dados estáticos
 - [ ] Explicações com inteligência artificial
 
 ## Autor

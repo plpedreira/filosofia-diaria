@@ -1,0 +1,10 @@
+{
+  // Usado só no `npm run build`: compila apenas a pasta src para dist
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}
