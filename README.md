@@ -98,7 +98,10 @@ src/
 
 ## Deploy
 
-Como a navegação usa rotas no navegador (`/favoritos`, `/sobre`), o servidor precisa devolver o `index.html` para qualquer caminho. Na Vercel, crie um `vercel.json` com `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`. Na Netlify, crie o arquivo `public/_redirects` com a linha `/* /index.html 200`.
+Como a navegação usa rotas no navegador (`/favoritos`, `/sobre`), o servidor precisa devolver o `index.html` para qualquer caminho, senão atualizar a página numa dessas rotas dá 404. O projeto já vem configurado para isso:
+
+- **Vercel:** `vercel.json` reescreve qualquer caminho para `/index.html`.
+- **Netlify:** `public/_redirects` (copiado para `dist/` no build) faz o mesmo com a linha `/* /index.html 200`.
 
 ## Próximos passos
 
