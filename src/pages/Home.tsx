@@ -1,24 +1,15 @@
 import { useState } from "react";
 import PhilosophyCard from "../components/PhilosophyCard";
-import philosophies from "../data/philosophies";
+import { LoadError, Loading } from "../components/PageStatus";
+import type { PhilosophiesState } from "../hooks/usePhilosophies";
 import type { Philosophy } from "../types/philosophy";
 
 type HomeProps = {
+  estado: PhilosophiesState;
+  onRetry: () => void;
   isFavorito: (id: string) => boolean;
   onToggleFavorito: (philosophy: Philosophy) => void;
 };
-
-// Retorna o dia do ano (1 a 366). Com o dia do mês, a sequência
-// se repetia todo mês; com o dia do ano, ela percorre toda a coleção.
-function diaDoAno(data: Date) {
-  const inicioDoAno = new Date(data.getFullYear(), 0, 0);
-  const diferenca = data.getTime() - inicioDoAno.getTime();
-  const umDia = 1000 * 60 * 60 * 24;
-
-  return Math.floor(diferenca / umDia);
-}
-
-const indiceDeHoje = diaDoAno(new Date()) % philosophies.length;
 
 // Ex.: "Segunda-feira, 14 de dezembro"
 function formatarDataDeHoje() {
@@ -31,28 +22,7 @@ function formatarDataDeHoje() {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
-function Home({ isFavorito, onToggleFavorito }: HomeProps) {
-  const [indice, setIndice] = useState(indiceDeHoje);
-
-  const filosofiaAtual = philosophies[indice];
-  const estaFavoritada = isFavorito(filosofiaAtual.id);
-  const ehAFilosofiaDeHoje = indice === indiceDeHoje;
-
-  // Ao trocar de filosofia, volta ao topo para começar a leitura do início
-  function irParaTopo() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function proximaFilosofia() {
-    setIndice((indiceAtual) => (indiceAtual + 1) % philosophies.length);
-    irParaTopo();
-  }
-
-  function voltarParaHoje() {
-    setIndice(indiceDeHoje);
-    irParaTopo();
-  }
-
+function Home({ estado, onRetry, isFavorito, onToggleFavorito }: HomeProps) {
   return (
     <div className="app">
       <header className="header">
@@ -62,39 +32,108 @@ function Home({ isFavorito, onToggleFavorito }: HomeProps) {
       </header>
 
       <main className="main">
-        <section className="daily-philosophy">
-          <PhilosophyCard
-            philosophy={filosofiaAtual}
-            tag={ehAFilosofiaDeHoje ? "Filosofia de hoje" : "Explorando"}
+        {estado.status === "carregando" && <Loading />}
+
+        {estado.status === "erro" && (
+          <LoadError mensagem={estado.mensagem} onRetry={onRetry} />
+        )}
+
+        {estado.status === "pronto" && (
+          <DailyPhilosophy
+            filosofias={estado.filosofias}
+            idDeHoje={estado.idDeHoje}
+            isFavorito={isFavorito}
+            onToggleFavorito={onToggleFavorito}
           />
-
-          <div className="actions">
-            <button type="button" onClick={proximaFilosofia}>
-              Outra filosofia
-            </button>
-
-            <button
-              type="button"
-              className="favorite-button"
-              onClick={() => onToggleFavorito(filosofiaAtual)}
-              aria-pressed={estaFavoritada}
-            >
-              {estaFavoritada ? "♥ Desfavoritar" : "♡ Favoritar"}
-            </button>
-          </div>
-
-          {!ehAFilosofiaDeHoje && (
-            <button
-              type="button"
-              className="link-button"
-              onClick={voltarParaHoje}
-            >
-              ← Voltar para a filosofia de hoje
-            </button>
-          )}
-        </section>
+        )}
       </main>
     </div>
+  );
+}
+
+type DailyPhilosophyProps = {
+  filosofias: Philosophy[];
+  idDeHoje: string;
+  isFavorito: (id: string) => boolean;
+  onToggleFavorito: (philosophy: Philosophy) => void;
+};
+
+// Só aparece depois que a API respondeu, então aqui
+// a lista de filosofias sempre existe.
+function DailyPhilosophy({
+  filosofias,
+  idDeHoje,
+  isFavorito,
+  onToggleFavorito,
+}: DailyPhilosophyProps) {
+  // Quem decide a filosofia de hoje é a API (/philosophies/today).
+  // Aqui só achamos a posição dela na lista, para o "Outra filosofia"
+  // continuar a partir dela.
+  const indiceDeHoje = Math.max(
+    0,
+    filosofias.findIndex((philosophy) => philosophy.id === idDeHoje)
+  );
+
+  const [indice, setIndice] = useState(indiceDeHoje);
+
+  const filosofiaAtual = filosofias[indice];
+
+  if (!filosofiaAtual) {
+    return (
+      <div className="empty-state">
+        <span aria-hidden="true">?</span>
+        <h2>Nenhuma filosofia por aqui</h2>
+        <p>A coleção ainda está vazia. Volte daqui a pouco.</p>
+      </div>
+    );
+  }
+
+  const estaFavoritada = isFavorito(filosofiaAtual.id);
+  const ehAFilosofiaDeHoje = indice === indiceDeHoje;
+
+  // Ao trocar de filosofia, volta ao topo para começar a leitura do início
+  function irParaTopo() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function proximaFilosofia() {
+    setIndice((indiceAtual) => (indiceAtual + 1) % filosofias.length);
+    irParaTopo();
+  }
+
+  function voltarParaHoje() {
+    setIndice(indiceDeHoje);
+    irParaTopo();
+  }
+
+  return (
+    <section className="daily-philosophy">
+      <PhilosophyCard
+        philosophy={filosofiaAtual}
+        tag={ehAFilosofiaDeHoje ? "Filosofia de hoje" : "Explorando"}
+      />
+
+      <div className="actions">
+        <button type="button" onClick={proximaFilosofia}>
+          Outra filosofia
+        </button>
+
+        <button
+          type="button"
+          className="favorite-button"
+          onClick={() => onToggleFavorito(filosofiaAtual)}
+          aria-pressed={estaFavoritada}
+        >
+          {estaFavoritada ? "♥ Desfavoritar" : "♡ Favoritar"}
+        </button>
+      </div>
+
+      {!ehAFilosofiaDeHoje && (
+        <button type="button" className="link-button" onClick={voltarParaHoje}>
+          ← Voltar para a filosofia de hoje
+        </button>
+      )}
+    </section>
   );
 }
 

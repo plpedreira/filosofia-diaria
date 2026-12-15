@@ -497,6 +497,93 @@
 
 
 /* =========================
+   CARREGANDO E ERRO
+   Enquanto a API responde, ou quando ela não responde.
+========================= */
+
+.page-status {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+
+  padding: 72px 28px;
+
+  color: var(--text-muted);
+
+  font-family: var(--font-reading);
+  font-style: italic;
+
+  text-align: center;
+}
+
+.page-status p {
+  margin: 0;
+}
+
+/* Folhinha que balança, no mesmo formato dos marcadores da página Sobre */
+.page-status__leaf {
+  width: 28px;
+  height: 28px;
+
+  border-radius: 0 70% 0 70%;
+
+  background: var(--accent-soft);
+
+  animation: leafSway 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes leafSway {
+  from {
+    transform: rotate(-18deg) scale(0.92);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: rotate(18deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-status__leaf {
+    animation: none;
+  }
+}
+
+/* O erro reaproveita o .empty-state, com detalhes em argila */
+.page-status--error > span {
+  background: color-mix(in srgb, var(--earth) 14%, transparent);
+  color: var(--earth);
+}
+
+.page-status--error button {
+  margin-top: 26px;
+  padding: 12px 22px;
+
+  border: 0;
+  border-radius: var(--radius-pill);
+
+  background: var(--accent);
+  color: var(--on-accent);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.page-status--error button:hover {
+  background: var(--accent-strong);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
    SOBRE
 ========================= */
 

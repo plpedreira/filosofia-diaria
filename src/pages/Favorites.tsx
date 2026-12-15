@@ -1,21 +1,84 @@
 import { Link } from "react-router-dom";
 import PhilosophyCard from "../components/PhilosophyCard";
-import philosophies from "../data/philosophies";
+import { LoadError, Loading } from "../components/PageStatus";
+import type { PhilosophiesState } from "../hooks/usePhilosophies";
 import type { Philosophy } from "../types/philosophy";
 
 type FavoritesProps = {
+  estado: PhilosophiesState;
+  onRetry: () => void;
   favoritos: string[];
   onToggleFavorito: (philosophy: Philosophy) => void;
 };
 
-function Favorites({ favoritos, onToggleFavorito }: FavoritesProps) {
-  // Percorremos a lista de filosofias e ficamos só com as favoritas.
+function Favorites({
+  estado,
+  onRetry,
+  favoritos,
+  onToggleFavorito,
+}: FavoritesProps) {
+  // Percorremos a lista que veio da API e ficamos só com as favoritas.
   // Se um id salvo não existir mais, ele é simplesmente ignorado.
-  const filosofiasFavoritas = philosophies.filter((philosophy) =>
-    favoritos.includes(philosophy.id)
-  );
+  const filosofiasFavoritas =
+    estado.status === "pronto"
+      ? estado.filosofias.filter((philosophy) =>
+          favoritos.includes(philosophy.id)
+        )
+      : [];
 
   const total = filosofiasFavoritas.length;
+
+  // Sem nenhum favorito salvo, nem precisa esperar a API
+  const semFavoritos =
+    favoritos.length === 0 || (estado.status === "pronto" && total === 0);
+
+  function renderConteudo() {
+    if (semFavoritos) {
+      return (
+        <div className="empty-state">
+          <span aria-hidden="true">♡</span>
+
+          <h2>Nenhuma filosofia salva ainda</h2>
+
+          <p>
+            Quando uma ideia fizer sentido para você, toque em “Favoritar”.
+            Ela fica guardada aqui, mesmo se você fechar o navegador.
+          </p>
+
+          <Link to="/">Ver a filosofia de hoje</Link>
+        </div>
+      );
+    }
+
+    if (estado.status === "carregando") {
+      return <Loading mensagem="Buscando seus favoritos..." />;
+    }
+
+    if (estado.status === "erro") {
+      return <LoadError mensagem={estado.mensagem} onRetry={onRetry} />;
+    }
+
+    return (
+      <div className="favorites-list">
+        {filosofiasFavoritas.map((philosophy) => (
+          <PhilosophyCard
+            key={philosophy.id}
+            philosophy={philosophy}
+            tag="Favorita"
+            compact
+          >
+            <button
+              type="button"
+              className="remove-button"
+              onClick={() => onToggleFavorito(philosophy)}
+            >
+              Remover dos favoritos
+            </button>
+          </PhilosophyCard>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="app">
@@ -33,39 +96,7 @@ function Favorites({ favoritos, onToggleFavorito }: FavoritesProps) {
           )}
         </header>
 
-        {total === 0 ? (
-          <div className="empty-state">
-            <span aria-hidden="true">♡</span>
-
-            <h2>Nenhuma filosofia salva ainda</h2>
-
-            <p>
-              Quando uma ideia fizer sentido para você, toque em “Favoritar”.
-              Ela fica guardada aqui, mesmo se você fechar o navegador.
-            </p>
-
-            <Link to="/">Ver a filosofia de hoje</Link>
-          </div>
-        ) : (
-          <div className="favorites-list">
-            {filosofiasFavoritas.map((philosophy) => (
-              <PhilosophyCard
-                key={philosophy.id}
-                philosophy={philosophy}
-                tag="Favorita"
-                compact
-              >
-                <button
-                  type="button"
-                  className="remove-button"
-                  onClick={() => onToggleFavorito(philosophy)}
-                >
-                  Remover dos favoritos
-                </button>
-              </PhilosophyCard>
-            ))}
-          </div>
-        )}
+        {renderConteudo()}
       </main>
     </div>
   );

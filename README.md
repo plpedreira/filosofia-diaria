@@ -17,7 +17,9 @@ O **Filosofia Diária** é uma aplicação web de leitura e reflexão. Todo dia 
 - **Página 404** para rotas que não existem.
 - **Modo claro e escuro:** segue a preferência do sistema na primeira visita, e a escolha feita no botão da navbar fica salva.
 - **Responsivo:** pensado para celular, tablet e desktop, com tipografia serifada confortável para leitura.
-- **Coleção:** 30 filosofias, cada uma com cerca de 200 palavras em três parágrafos.
+- **Coleção vinda da API:** as filosofias ficam no banco e chegam pela API, cada uma com a corrente e o autor ligados a ela.
+- **Saiba mais:** um resumo do artigo da Wikipedia em português, buscado só quando você clica.
+- **Carregando e erro:** enquanto a API responde aparece um aviso, e se ela falhar dá para tentar de novo.
 
 ## Identidade visual
 
@@ -43,10 +45,14 @@ Nenhuma biblioteca de UI ou de estado: tudo foi feito com React e CSS.
 
 Você precisa do Node.js 20.19+ ou 22.12+ (exigência do Vite 8).
 
+O front busca as filosofias na API, então ela precisa estar rodando. Siga o README de [`filosofia-api`](filosofia-api) e depois, na raiz do projeto:
+
 ```bash
 npm install
 npm run dev
 ```
+
+Por padrão o front procura a API em `http://localhost:3333`. Para usar outro endereço, copie o `.env.example` para `.env` e mude o `VITE_API_URL`.
 
 Outros comandos:
 
@@ -65,13 +71,14 @@ src/
 │   ├── Navbar.tsx            # navegação, contador de favoritos e tema
 │   ├── ScrollToTop.tsx       # volta ao topo ao trocar de página
 │   ├── ThemeToggle.tsx       # botão de modo claro/escuro
+│   ├── PageStatus.tsx        # telas de carregando e de erro
 │   ├── PhilosophyCard.tsx    # card de uma filosofia (normal e compacto)
 │   ├── PhilosophyCard.css
+│   ├── SaibaMais.tsx         # resumo da Wikipedia, sob demanda
 │   └── Toast.tsx             # notificação de favoritar e desfavoritar
-├── data/
-│   └── philosophies.ts       # coleção de filosofias
 ├── hooks/
 │   ├── useFavorites.ts       # estado dos favoritos
+│   ├── usePhilosophies.ts    # busca a coleção e a filosofia de hoje na API
 │   └── useTheme.ts           # modo claro/escuro
 ├── pages/
 │   ├── Home.tsx
@@ -79,6 +86,7 @@ src/
 │   ├── About.tsx
 │   └── NotFound.tsx
 ├── services/
+│   ├── api.ts                # chamadas à API (endereço vem do VITE_API_URL)
 │   └── favoritesStorage.ts   # onde os favoritos são lidos e salvos
 ├── types/
 │   ├── philosophy.ts
@@ -92,11 +100,14 @@ src/
 **Decisões que vale destacar:**
 
 - Cada filosofia tem um `id` fixo (`"amor-fati"`), e os favoritos guardam esse id, não a posição no array. Assim, adicionar ou reordenar filosofias não bagunça os favoritos salvos.
-- O acesso ao localStorage fica isolado em `services/favoritesStorage.ts`. Quando a API existir, só esse arquivo precisa mudar.
+- Toda chamada à API passa por `services/api.ts`, e o acesso ao localStorage fica isolado em `services/favoritesStorage.ts`. Quando os favoritos forem para a nuvem, só esse segundo arquivo precisa mudar.
+- A coleção é buscada uma vez só, no `App`, e compartilhada entre as páginas. Quem decide a filosofia de hoje é a API (`/philosophies/today`).
 - As cores ficam em variáveis CSS no `index.css`. O modo escuro só redefine essas variáveis em `[data-theme="dark"]`, sem duplicar nenhum estilo.
 - Um pequeno script no `index.html` aplica o tema antes de o React carregar, para a página não piscar na cor errada.
 
 ## Deploy
+
+Em produção, defina `VITE_API_URL` com o endereço público da API nas variáveis de ambiente da Vercel ou da Netlify, e coloque o endereço do site no `FRONTEND_URL` da API (para o CORS liberar).
 
 Como a navegação usa rotas no navegador (`/favoritos`, `/sobre`), o servidor precisa devolver o `index.html` para qualquer caminho, senão atualizar a página numa dessas rotas dá 404. O projeto já vem configurado para isso:
 
@@ -119,7 +130,7 @@ A API do projeto fica na pasta [`filosofia-api`](filosofia-api), com README pró
 - [x] Docker para o banco de dados
 - [ ] Coleção com 365 filosofias, uma para cada dia do ano
 - [ ] Cadastro, login e favoritos por usuário
-- [ ] Frontend consumindo a API em vez dos dados estáticos
+- [x] Frontend consumindo a API em vez dos dados estáticos
 - [ ] Explicações com inteligência artificial
 
 ## Autor

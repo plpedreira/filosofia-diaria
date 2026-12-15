@@ -9,6 +9,7 @@ import Navbar from "./components/Navbar";
 import Toast from "./components/Toast";
 import ScrollToTop from "./components/ScrollToTop";
 import { useFavorites } from "./hooks/useFavorites";
+import { usePhilosophies } from "./hooks/usePhilosophies";
 import { useTheme } from "./hooks/useTheme";
 import type { Philosophy } from "./types/philosophy";
 import type { ToastData } from "./types/toast";
@@ -17,6 +18,7 @@ import "./App.css";
 
 function App() {
   const { favoritos, isFavorito, adicionar, remover } = useFavorites();
+  const { estado, tentarDeNovo } = usePhilosophies();
   const { tema, alternarTema } = useTheme();
   const [toast, setToast] = useState<ToastData | null>(null);
 
@@ -46,11 +48,21 @@ function App() {
     }
   }
 
+  // Depois que a API responde, a navbar conta só os favoritos que
+  // ainda existem na coleção, para bater com a página de Favoritos.
+  // Enquanto carrega (ou se der erro), mostra o que está salvo.
+  let totalFavoritos = favoritos.length;
+
+  if (estado.status === "pronto") {
+    const idsValidos = new Set(estado.filosofias.map((philosophy) => philosophy.id));
+    totalFavoritos = favoritos.filter((id) => idsValidos.has(id)).length;
+  }
+
   return (
     <BrowserRouter>
       <ScrollToTop />
       <Navbar
-        totalFavoritos={favoritos.length}
+        totalFavoritos={totalFavoritos}
         tema={tema}
         onToggleTema={alternarTema}
       />
@@ -62,6 +74,8 @@ function App() {
           path="/"
           element={
             <Home
+              estado={estado}
+              onRetry={tentarDeNovo}
               isFavorito={isFavorito}
               onToggleFavorito={alternarFavorito}
             />
@@ -72,6 +86,8 @@ function App() {
           path="/favoritos"
           element={
             <Favorites
+              estado={estado}
+              onRetry={tentarDeNovo}
               favoritos={favoritos}
               onToggleFavorito={alternarFavorito}
             />
