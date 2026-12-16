@@ -739,6 +739,250 @@
 
 
 /* =========================
+   CONTA (LOGIN E NAVBAR)
+========================= */
+
+/* Nome de quem está logado + botão Sair */
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--text-soft);
+
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.navbar__user button {
+  padding: 5px 12px;
+
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.navbar__user button:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.auth-card {
+  display: grid;
+  gap: 22px;
+
+  max-width: 440px;
+  padding: 30px 28px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+/* Abas "Entrar" e "Criar conta" */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+
+  padding: 4px;
+
+  border-radius: var(--radius-pill);
+
+  background: var(--surface-raised);
+}
+
+.auth-tabs button {
+  padding: 9px 12px;
+
+  border: 0;
+  border-radius: var(--radius-pill);
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.auth-tabs button[aria-selected="true"] {
+  background: var(--accent-bg);
+  color: var(--accent-strong);
+
+  box-shadow: var(--shadow-sm);
+}
+
+/* O botão em si é desenhado pelo Google; aqui só centralizamos */
+.google-button {
+  display: flex;
+  justify-content: center;
+
+  min-height: 44px;
+}
+
+/* Linha com "ou com e-mail" no meio */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--text-muted);
+
+  font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+
+  flex: 1;
+  height: 1px;
+
+  background: var(--border);
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 6px;
+
+  color: var(--text-soft);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-form input {
+  padding: 11px 14px;
+
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+
+  background: var(--bg);
+  color: var(--text);
+
+  font: inherit;
+  font-weight: 400;
+
+  transition: border-color 0.2s ease;
+}
+
+.auth-form input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.auth-card__hint {
+  margin: -6px 0 0;
+
+  color: var(--text-muted);
+
+  font-size: 13px;
+  text-align: center;
+}
+
+.auth-form .auth-card__hint {
+  text-align: left;
+}
+
+.auth-form__error {
+  margin: 0;
+  padding: 10px 14px;
+
+  border: 1px solid color-mix(in srgb, var(--earth) 40%, transparent);
+  border-radius: var(--radius-sm);
+
+  background: color-mix(in srgb, var(--earth) 10%, transparent);
+  color: var(--earth);
+
+  font-size: 14px;
+}
+
+.auth-form__submit {
+  margin-top: 4px;
+  padding: 12px 22px;
+
+  border: 0;
+  border-radius: var(--radius-pill);
+
+  background: var(--accent);
+  color: var(--on-accent);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.auth-form__submit:hover {
+  background: var(--accent-strong);
+}
+
+.auth-form__submit:disabled {
+  opacity: 0.6;
+
+  cursor: wait;
+}
+
+.auth-back {
+  display: inline-block;
+
+  margin-top: 22px;
+
+  color: var(--text-muted);
+
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.auth-back:hover {
+  color: var(--accent);
+}
+
+/* Aviso na página de Favoritos para quem não entrou */
+.account-hint {
+  margin: 26px 0 0;
+
+  color: var(--text-muted);
+
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.account-hint a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+
+/* =========================
    MOBILE
 ========================= */
 
@@ -774,6 +1018,15 @@
   .theme-toggle {
     width: 32px;
     height: 32px;
+  }
+
+  /* No celular, mostra só o botão Sair (o nome ocuparia muito espaço) */
+  .navbar__user span {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 24px 18px;
   }
 
   .actions {

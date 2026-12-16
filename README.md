@@ -100,14 +100,15 @@ src/
 **Decisões que vale destacar:**
 
 - Cada filosofia tem um `id` fixo (`"amor-fati"`), e os favoritos guardam esse id, não a posição no array. Assim, adicionar ou reordenar filosofias não bagunça os favoritos salvos.
-- Toda chamada à API passa por `services/api.ts`, e o acesso ao localStorage fica isolado em `services/favoritesStorage.ts`. Quando os favoritos forem para a nuvem, só esse segundo arquivo precisa mudar.
+- Toda chamada à API passa por `services/api.ts`. Os favoritos de quem não entrou ficam no localStorage (`services/favoritesStorage.ts`); de quem entrou, na conta. O hook `useFavorites` decide onde salvar, e as páginas não precisam saber.
+- No login, os favoritos que estavam só no navegador são levados para a conta, então ninguém perde o que já tinha salvo.
 - A coleção é buscada uma vez só, no `App`, e compartilhada entre as páginas. Quem decide a filosofia de hoje é a API (`/philosophies/today`).
 - As cores ficam em variáveis CSS no `index.css`. O modo escuro só redefine essas variáveis em `[data-theme="dark"]`, sem duplicar nenhum estilo.
 - Um pequeno script no `index.html` aplica o tema antes de o React carregar, para a página não piscar na cor errada.
 
 ## Deploy
 
-Em produção, defina `VITE_API_URL` com o endereço público da API nas variáveis de ambiente da Vercel ou da Netlify, e coloque o endereço do site no `FRONTEND_URL` da API (para o CORS liberar).
+Em produção, defina `VITE_API_URL` com o endereço público da API nas variáveis de ambiente da Vercel ou da Netlify, e coloque o endereço do site no `FRONTEND_URL` da API (para o CORS liberar). Para o login com Google, defina também `VITE_GOOGLE_CLIENT_ID` e adicione o endereço do site nas "Origens JavaScript autorizadas" do Client ID no Google Cloud.
 
 Como a navegação usa rotas no navegador (`/favoritos`, `/sobre`), o servidor precisa devolver o `index.html` para qualquer caminho, senão atualizar a página numa dessas rotas dá 404. O projeto já vem configurado para isso:
 
@@ -122,6 +123,7 @@ A API do projeto fica na pasta [`filosofia-api`](filosofia-api), com README pró
 - PostgreSQL com Prisma, rodando no Docker
 - Filosofias guardadas no banco, com corrente, autor e um "saiba mais" puxado da Wikipedia em português
 - Rotas: `/philosophies`, `/philosophies/today`, `/philosophies/:id` e `/philosophies/:id/saiba-mais`
+- Conta com e-mail e senha ou Google, login num cookie `httpOnly` (JWT) e favoritos salvos por usuário
 
 ## Próximos passos
 
@@ -129,7 +131,7 @@ A API do projeto fica na pasta [`filosofia-api`](filosofia-api), com README pró
 - [x] Banco PostgreSQL com Prisma
 - [x] Docker para o banco de dados
 - [x] Coleção com 365 filosofias, uma para cada dia do ano
-- [ ] Cadastro, login e favoritos por usuário
+- [x] Cadastro, login (e-mail ou Google) e favoritos por usuário
 - [x] Frontend consumindo a API em vez dos dados estáticos
 - [ ] Explicações com inteligência artificial
 

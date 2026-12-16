@@ -9,6 +9,7 @@ type FavoritesProps = {
   onRetry: () => void;
   favoritos: string[];
   onToggleFavorito: (philosophy: Philosophy) => void;
+  logado: boolean;
 };
 
 function Favorites({
@@ -16,6 +17,7 @@ function Favorites({
   onRetry,
   favoritos,
   onToggleFavorito,
+  logado,
 }: FavoritesProps) {
   // Percorremos a lista que veio da API e ficamos só com as favoritas.
   // Se um id salvo não existir mais, ele é simplesmente ignorado.
@@ -42,7 +44,9 @@ function Favorites({
 
           <p>
             Quando uma ideia fizer sentido para você, toque em “Favoritar”.
-            Ela fica guardada aqui, mesmo se você fechar o navegador.
+            {logado
+              ? " Ela fica guardada na sua conta, em qualquer aparelho."
+              : " Ela fica guardada aqui, mesmo se você fechar o navegador."}
           </p>
 
           <Link to="/">Ver a filosofia de hoje</Link>
@@ -97,6 +101,17 @@ function Favorites({
         </header>
 
         {renderConteudo()}
+
+        {/* Visitante com favoritos: lembra que dá para guardar na conta */}
+        {!logado && total > 0 && (
+          <p className="account-hint">
+            Esses favoritos estão só neste navegador.{" "}
+            <Link to="/entrar" state={{ de: "/favoritos" }}>
+              Entre na sua conta
+            </Link>{" "}
+            para não perder e ver em qualquer aparelho.
+          </p>
+        )}
       </main>
     </div>
   );

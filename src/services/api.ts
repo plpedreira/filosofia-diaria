@@ -1,4 +1,5 @@
 import type { Philosophy, SaibaMais } from "../types/philosophy";
+import type { Usuario } from "../types/usuario";
 
 // Endereço da API. Vem do .env (VITE_API_URL); sem ele, usa a API local.
 // O replace tira uma barra no final, se alguém colocar.
@@ -18,13 +19,27 @@ export class ApiError extends Error {
   }
 }
 
-// Faz um GET na API e já devolve o JSON.
+type Opcoes = {
+  method?: "GET" | "POST" | "PUT" | "DELETE";
+  body?: unknown;
+  signal?: AbortSignal;
+};
+
+// Faz uma chamada à API e já devolve o JSON.
 // O signal deixa cancelar a chamada (ex.: a página fechou antes da resposta).
-async function get<T>(caminho: string, signal?: AbortSignal): Promise<T> {
+async function requisicao<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
+  const { method = "GET", body, signal } = opcoes;
   let resposta: Response;
 
   try {
-    resposta = await fetch(`${API_URL}${caminho}`, { signal });
+    resposta = await fetch(`${API_URL}${caminho}`, {
+      method,
+      signal,
+      // Manda e recebe o cookie de login, mesmo com a API em outra porta
+      credentials: "include",
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
   } catch (erro) {
     // Cancelamento não é erro de verdade: só repassamos
     if (signal?.aborted) throw erro;
@@ -57,7 +72,14 @@ async function get<T>(caminho: string, signal?: AbortSignal): Promise<T> {
     throw new ApiError(mensagem, resposta.status);
   }
 
+  // 204 = deu certo, mas sem corpo (ex.: favoritar, sair)
+  if (resposta.status === 204) return undefined as T;
+
   return (await resposta.json()) as T;
+}
+
+function get<T>(caminho: string, signal?: AbortSignal) {
+  return requisicao<T>(caminho, { signal });
 }
 
 export function buscarFilosofias(signal?: AbortSignal) {
@@ -73,6 +95,48 @@ export function buscarSaibaMais(id: string, signal?: AbortSignal) {
     `/philosophies/${encodeURIComponent(id)}/saiba-mais`,
     signal
   );
+}
+
+// ---------- Login ----------
+
+export function buscarUsuarioAtual(signal?: AbortSignal) {
+  return get<Usuario>("/auth/me", signal);
+}
+
+export function entrar(email: string, senha: string) {
+  return requisicao<Usuario>("/auth/login", { method: "POST", body: { email, senha } });
+}
+
+export function cadastrar(nome: string, email: string, senha: string) {
+  return requisicao<Usuario>("/auth/register", {
+    method: "POST",
+    body: { nome, email, senha },
+  });
+}
+
+// credential: o token que o botão do Google entrega
+export function entrarComGoogle(credential: string) {
+  return requisicao<Usuario>("/auth/google", { method: "POST", body: { credential } });
+}
+
+export function sair() {
+  return requisicao<void>("/auth/logout", { method: "POST" });
+}
+
+// ---------- Favoritos da conta ----------
+
+export function favoritar(id: string) {
+  return requisicao<void>(`/favorites/${encodeURIComponent(id)}`, { method: "PUT" });
+}
+
+export function desfavoritar(id: string) {
+  return requisicao<void>(`/favorites/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+// Manda para a conta os favoritos que estavam só no navegador e
+// devolve a lista completa da conta
+export function importarFavoritos(ids: string[]) {
+  return requisicao<string[]>("/favorites/import", { method: "POST", body: { ids } });
 }
 
 // Transforma qualquer erro numa frase para o usuário

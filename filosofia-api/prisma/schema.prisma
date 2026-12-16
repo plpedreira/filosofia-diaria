@@ -31,13 +31,17 @@ model Philosophy {
   @@map("philosophies")
 }
 
-// User e Favorite já ficam prontos aqui, mas só entram em uso
-// nas etapas de login e favoritos.
+// Uma conta pode entrar com e-mail e senha, com o Google, ou com os dois
+// (quando alguém que já tem senha entra pelo Google com o mesmo e-mail).
 model User {
   id        String   @id @default(uuid())
   nome      String
+  // Sempre salvo em minúsculas, para "Ana@x.com" e "ana@x.com" serem a mesma conta
   email     String   @unique
-  senhaHash String
+  // Vazio para quem só usa o Google
+  senhaHash String?
+  // Identificador da conta Google ("sub" do token). Vazio para quem só usa senha
+  googleId  String?  @unique
   criadoEm  DateTime @default(now())
 
   favoritos Favorite[]

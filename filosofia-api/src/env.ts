@@ -12,8 +12,25 @@ function obrigatoria(nome: string): string {
   return valor;
 }
 
+// O segredo assina os tokens de login. Se for curto, dá para adivinhar
+// por força bruta e forjar o login de qualquer pessoa.
+function segredoDoJwt(): string {
+  const segredo = obrigatoria("JWT_SECRET");
+
+  if (segredo.length < 32) {
+    throw new Error("JWT_SECRET precisa ter pelo menos 32 caracteres. Veja o .env.example");
+  }
+
+  return segredo;
+}
+
 export const env = {
   port: Number(process.env.PORT ?? 3333),
   frontendUrl: obrigatoria("FRONTEND_URL"),
   databaseUrl: obrigatoria("DATABASE_URL"),
+  jwtSecret: segredoDoJwt(),
+  // Opcional: sem ele, a API funciona e só o login com Google fica desligado
+  googleClientId: process.env.GOOGLE_CLIENT_ID || null,
+  // Em produção o cookie de login exige HTTPS (veja plugins/auth.ts)
+  producao: process.env.NODE_ENV === "production",
 };

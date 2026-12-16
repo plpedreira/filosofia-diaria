@@ -5,19 +5,24 @@ import Home from "./pages/Home";
 import Favorites from "./pages/Favorites";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/Login";
 import Navbar from "./components/Navbar";
 import Toast from "./components/Toast";
 import ScrollToTop from "./components/ScrollToTop";
+import { useAuth } from "./hooks/useAuth";
 import { useFavorites } from "./hooks/useFavorites";
 import { usePhilosophies } from "./hooks/usePhilosophies";
 import { useTheme } from "./hooks/useTheme";
 import type { Philosophy } from "./types/philosophy";
 import type { ToastData } from "./types/toast";
+import type { Usuario } from "./types/usuario";
+import { mensagemDeErro } from "./services/api";
 
 import "./App.css";
 
 function App() {
-  const { favoritos, isFavorito, adicionar, remover } = useFavorites();
+  const { auth, entrar, cadastrar, entrarComGoogle, sair } = useAuth();
+  const { favoritos, isFavorito, adicionar, remover } = useFavorites(auth);
   const { estado, tentarDeNovo } = usePhilosophies();
   const { tema, alternarTema } = useTheme();
   const [toast, setToast] = useState<ToastData | null>(null);
@@ -26,26 +31,37 @@ function App() {
   // assim o timer do Toast não reinicia à toa.
   const fecharToast = useCallback(() => setToast(null), []);
 
+  function mostrarToast(mensagem: string, tipo: ToastData["tipo"]) {
+    setToast({ id: Date.now(), mensagem, tipo });
+  }
+
   // Fica no App porque é usada pela Home e pela página de Favoritos,
   // e as duas precisam mostrar o mesmo toast.
-  function alternarFavorito(philosophy: Philosophy) {
-    if (isFavorito(philosophy.id)) {
-      remover(philosophy.id);
-
-      setToast({
-        id: Date.now(),
-        mensagem: `${philosophy.titulo} saiu dos favoritos`,
-        tipo: "neutro",
-      });
-    } else {
-      adicionar(philosophy.id);
-
-      setToast({
-        id: Date.now(),
-        mensagem: `${philosophy.titulo} foi para os favoritos`,
-        tipo: "sucesso",
-      });
+  // O coração muda na hora; se a API recusar, o hook desfaz a mudança
+  // e aqui avisamos o que aconteceu.
+  async function alternarFavorito(philosophy: Philosophy) {
+    try {
+      if (isFavorito(philosophy.id)) {
+        const promessa = remover(philosophy.id);
+        mostrarToast(`${philosophy.titulo} saiu dos favoritos`, "neutro");
+        await promessa;
+      } else {
+        const promessa = adicionar(philosophy.id);
+        mostrarToast(`${philosophy.titulo} foi para os favoritos`, "sucesso");
+        await promessa;
+      }
+    } catch (erro) {
+      mostrarToast(`Não deu para salvar: ${mensagemDeErro(erro)}`, "neutro");
     }
+  }
+
+  function darBoasVindas(usuario: Usuario) {
+    mostrarToast(`Olá, ${usuario.nome.split(" ")[0]}! Seus favoritos agora ficam na conta.`, "sucesso");
+  }
+
+  async function sairDaConta() {
+    await sair();
+    mostrarToast("Você saiu da sua conta", "neutro");
   }
 
   // Depois que a API responde, a navbar conta só os favoritos que
@@ -65,6 +81,8 @@ function App() {
         totalFavoritos={totalFavoritos}
         tema={tema}
         onToggleTema={alternarTema}
+        auth={auth}
+        onSair={sairDaConta}
       />
 
       {toast && <Toast key={toast.id} toast={toast} onClose={fecharToast} />}
@@ -90,11 +108,26 @@ function App() {
               onRetry={tentarDeNovo}
               favoritos={favoritos}
               onToggleFavorito={alternarFavorito}
+              logado={auth.status === "logado"}
             />
           }
         />
 
         <Route path="/sobre" element={<About />} />
+
+        <Route
+          path="/entrar"
+          element={
+            <Login
+              auth={auth}
+              tema={tema}
+              onEntrar={entrar}
+              onCadastrar={cadastrar}
+              onEntrarComGoogle={entrarComGoogle}
+              onBoasVindas={darBoasVindas}
+            />
+          }
+        />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

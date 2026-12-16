@@ -5,7 +5,7 @@ API do Filosofia Diária, feita com Node.js, TypeScript, Fastify, Prisma e Postg
 ## Como rodar
 
 1. Suba o banco: `docker compose up -d`
-2. Crie o `.env`: copie o `.env.example` para `.env`
+2. Crie o `.env`: copie o `.env.example` para `.env` e troque o `JWT_SECRET` por um texto aleatório (o próprio arquivo mostra como gerar)
 3. Instale as dependências: `npm install` (também gera o cliente do Prisma)
 4. Crie as tabelas: `npm run db:migrate`
 5. Coloque as filosofias no banco: `npm run db:seed`
@@ -21,6 +21,27 @@ API do Filosofia Diária, feita com Node.js, TypeScript, Fastify, Prisma e Postg
 | GET | `/philosophies/today` | A filosofia do dia (mesmo cálculo do frontend) |
 | GET | `/philosophies/:id` | Uma filosofia pelo id, ex. `amor-fati` |
 | GET | `/philosophies/:id/saiba-mais` | Resumo e link do artigo na Wikipedia em português |
+
+### Conta
+
+O login fica num cookie `httpOnly` com um JWT válido por 7 dias. As senhas são salvas como hash (scrypt, do próprio Node).
+
+| Método | Rota | O que faz |
+| --- | --- | --- |
+| POST | `/auth/register` | Cria conta com `{ nome, email, senha }` e já entra |
+| POST | `/auth/login` | Entra com `{ email, senha }` |
+| POST | `/auth/google` | Entra com `{ credential }`, o token do botão do Google |
+| POST | `/auth/logout` | Sai (apaga o cookie) |
+| GET | `/auth/me` | Quem está logado (401 se ninguém) |
+
+### Favoritos (precisa estar logado)
+
+| Método | Rota | O que faz |
+| --- | --- | --- |
+| GET | `/favorites` | Lista os ids favoritados |
+| PUT | `/favorites/:id` | Favorita uma filosofia |
+| DELETE | `/favorites/:id` | Tira dos favoritos |
+| POST | `/favorites/import` | Junta na conta os ids `{ ids: [...] }` que estavam no navegador |
 
 ## Scripts
 
@@ -44,8 +65,13 @@ src/
 ├── server.ts              coloca a API no ar
 ├── app.ts                 registra plugins e rotas
 ├── env.ts                 variáveis de ambiente
+├── plugins/auth.ts        cookie, JWT, limite de tentativas e "autenticar"
 ├── lib/prisma.ts          conexão com o banco
 ├── lib/dia-do-ano.ts      cálculo da filosofia do dia
+├── lib/senha.ts           hash e conferência de senhas
 ├── routes/philosophies.ts rotas de filosofias
+├── routes/auth.ts         cadastro, login, Google, sair
+├── routes/favorites.ts    favoritos da conta
+├── services/google.ts     confere o token do Google
 └── services/wikipedia.ts  busca o resumo na Wikipedia
 ```

@@ -1,6 +1,6 @@
-// Toda a leitura e escrita dos favoritos passa por aqui.
-// Quando o backend existir, basta trocar o corpo destas duas funções
-// por chamadas à API: o resto da aplicação não precisa mudar.
+// Favoritos de quem não está logado ficam aqui, no navegador.
+// Quem está logado guarda na conta (veja hooks/useFavorites.ts), e no
+// login o que estava aqui é levado para a conta.
 
 const STORAGE_KEY = "filosofia-diaria:favoritos";
 

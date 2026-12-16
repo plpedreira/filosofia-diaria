@@ -4,6 +4,8 @@
 // chegam no navegador.
 interface ImportMetaEnv {
   readonly VITE_API_URL?: string;
+  // Client ID do Google; sem ele, o botão "Continuar com o Google" não aparece
+  readonly VITE_GOOGLE_CLIENT_ID?: string;
 }
 
 interface ImportMeta {

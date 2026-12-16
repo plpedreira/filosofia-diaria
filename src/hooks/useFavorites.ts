@@ -1,36 +1,108 @@
 import { useEffect, useState } from "react";
+import * as api from "../services/api";
 import {
   carregarFavoritos,
   salvarFavoritos,
 } from "../services/favoritesStorage";
+import type { AuthState } from "./useAuth";
 
 // Hook que concentra a lógica dos favoritos.
 // Os componentes só sabem "adicionar", "remover" e "é favorito?",
-// sem saber onde os dados ficam guardados.
+// sem saber onde os dados ficam guardados:
+// - visitante: no localStorage, como antes;
+// - logado: na conta, pela API.
 //
 // Ele não sabe quais filosofias existem: isso vem da API. Quem descarta
-// ids que não existem mais é o App, depois que a lista chega
-// (assim, com a API fora do ar, nenhum favorito é apagado por engano).
-export function useFavorites() {
+// ids que não existem mais é o App, depois que a lista chega.
+export function useFavorites(auth: AuthState) {
   // Passar a função (sem chamar) faz o React ler o localStorage
   // só uma vez, na primeira renderização.
   const [favoritos, setFavoritos] = useState<string[]>(carregarFavoritos);
 
-  // Sempre que a lista mudar, salvamos a nova versão.
+  const logado = auth.status === "logado";
+  const userId = auth.status === "logado" ? auth.usuario.id : null;
+
+  // Quando a pessoa sai da conta, a lista volta a ser a do navegador.
+  // Isso é feito durante a renderização (e não num useEffect) porque é
+  // o jeito que o React recomenda para "ajustar um estado quando outro muda":
+  // evita uma renderização a mais mostrando os favoritos da conta.
+  const [userAnterior, setUserAnterior] = useState(userId);
+
+  if (userId !== userAnterior) {
+    setUserAnterior(userId);
+
+    if (!userId) setFavoritos(carregarFavoritos());
+  }
+
+  // Quando alguém entra: leva para a conta o que estava salvo só no
+  // navegador e passa a mostrar a lista da conta. Depois limpa o
+  // navegador, para os favoritos não ficarem nele quando a pessoa sair.
   useEffect(() => {
-    salvarFavoritos(favoritos);
-  }, [favoritos]);
+    if (!userId) return;
+
+    let cancelado = false;
+    const doNavegador = carregarFavoritos();
+
+    api
+      .importarFavoritos(doNavegador)
+      .then((daConta) => {
+        if (cancelado) return;
+
+        setFavoritos(daConta);
+        salvarFavoritos([]);
+      })
+      .catch(() => {
+        // API fora do ar: mostra os do navegador e não apaga nada
+        if (!cancelado) setFavoritos(doNavegador);
+      });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [userId]);
 
   function isFavorito(id: string) {
     return favoritos.includes(id);
   }
 
-  function adicionar(id: string) {
-    setFavoritos((atuais) => (atuais.includes(id) ? atuais : [...atuais, id]));
+  // A tela muda na hora ("otimista") e depois salva. Se o salvamento
+  // falhar, desfazemos a mudança e o erro sobe para o App avisar.
+  async function adicionar(id: string) {
+    if (favoritos.includes(id)) return;
+
+    const anterior = favoritos;
+    const nova = [...favoritos, id];
+    setFavoritos(nova);
+
+    if (!logado) {
+      salvarFavoritos(nova);
+      return;
+    }
+
+    try {
+      await api.favoritar(id);
+    } catch (erro) {
+      setFavoritos(anterior);
+      throw erro;
+    }
   }
 
-  function remover(id: string) {
-    setFavoritos((atuais) => atuais.filter((favorito) => favorito !== id));
+  async function remover(id: string) {
+    const anterior = favoritos;
+    const nova = favoritos.filter((favorito) => favorito !== id);
+    setFavoritos(nova);
+
+    if (!logado) {
+      salvarFavoritos(nova);
+      return;
+    }
+
+    try {
+      await api.desfavoritar(id);
+    } catch (erro) {
+      setFavoritos(anterior);
+      throw erro;
+    }
   }
 
   return { favoritos, isFavorito, adicionar, remover };
