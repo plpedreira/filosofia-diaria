@@ -69,8 +69,11 @@ self.addEventListener("fetch", (evento) => {
     evento.respondWith(
       fetch(pedido)
         .then((resposta) => {
-          const copia = resposta.clone();
-          caches.open(CACHE).then((cache) => cache.put("/index.html", copia));
+          // Só guarda página que deu certo (nada de página de erro no cache)
+          if (resposta.ok) {
+            const copia = resposta.clone();
+            caches.open(CACHE).then((cache) => cache.put("/index.html", copia));
+          }
           return resposta;
         })
         .catch(() => caches.match("/index.html")),
@@ -78,13 +81,27 @@ self.addEventListener("fetch", (evento) => {
     return;
   }
 
+  // Daqui para baixo, só arquivos do próprio app. O resto vai direto
+  // para a internet, sem passar pelo cache.
+  const ehArquivoDoApp =
+    url.pathname.startsWith("/assets/") ||
+    url.pathname.startsWith("/icons/") ||
+    ARQUIVOS_INICIAIS.includes(url.pathname);
+
+  if (!ehArquivoDoApp) return;
+
   // Arquivos estáticos: cache primeiro, internet se não tiver
   evento.respondWith(
     caches.match(pedido).then(
       (doCache) =>
         doCache ||
         fetch(pedido).then((resposta) => {
-          if (resposta.ok) {
+          // Se um arquivo antigo não existir mais, o servidor pode devolver
+          // uma página HTML no lugar. Guardar isso como "o JS" deixaria a
+          // tela branca para sempre, então só guardamos o que não é HTML.
+          const tipo = resposta.headers.get("content-type") ?? "";
+
+          if (resposta.ok && !tipo.includes("text/html")) {
             const copia = resposta.clone();
             caches.open(CACHE).then((cache) => cache.put(pedido, copia));
           }
