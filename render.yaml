@@ -1,0 +1,34 @@
+# Receita da API no Render (Blueprint). O Render lê este arquivo e cria o
+# serviço sozinho: no painel, New > Blueprint e escolha este repositório.
+services:
+  - type: web
+    name: filosofia-api
+    runtime: node
+    plan: free
+    # Virginia (EUA): perto do banco no Neon (AWS us-east-1)
+    region: virginia
+    # A API fica numa subpasta; o front (raiz) continua na Vercel
+    rootDir: filosofia-api
+    # 1. Instala tudo (o --include=dev traz o TypeScript, o Prisma e o tsx,
+    #    que o NODE_ENV=production deixaria de fora) e compila.
+    # 2. Aplica as migrations no banco (migrate deploy é o comando de produção).
+    # 3. Roda o seed: como ele usa upsert, pode rodar a cada deploy sem duplicar.
+    buildCommand: npm ci --include=dev && npm run build && npm run db:deploy && npm run db:seed
+    startCommand: npm start
+    # O Render só troca para a versão nova quando /health responde
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://filosofia-diaria.vercel.app
+      # O Render gera um segredo aleatório; ninguém precisa digitar
+      - key: JWT_SECRET
+        generateValue: true
+      # sync: false = o Render pede o valor no painel (nunca fica no GitHub)
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false

@@ -69,7 +69,7 @@ export async function authRoutes(app: FastifyInstance) {
         data: { nome, email, senhaHash: await gerarHash(request.body.senha) },
       });
 
-      await criarSessao(reply, user.id);
+      await criarSessao(reply, user);
 
       return reply.code(201).send(usuarioPublico(user));
     }
@@ -98,7 +98,7 @@ export async function authRoutes(app: FastifyInstance) {
 
       if (user && !user.senhaHash) {
         return reply.code(401).send({
-          mensagem: "Essa conta foi criada com o Google. Use o botão do Google para entrar.",
+          mensagem: "Essa conta usa o login com Google. Use o botão do Google para entrar.",
         });
       }
 
@@ -108,7 +108,7 @@ export async function authRoutes(app: FastifyInstance) {
         return reply.code(401).send({ mensagem: "E-mail ou senha incorretos." });
       }
 
-      await criarSessao(reply, user.id);
+      await criarSessao(reply, user);
 
       return usuarioPublico(user);
     }
@@ -148,11 +148,20 @@ export async function authRoutes(app: FastifyInstance) {
         const mesmoEmail = await prisma.user.findUnique({ where: { email: conta.email } });
 
         user = mesmoEmail
-          ? // 2. Tem conta com senha no mesmo e-mail: ligamos o Google a ela.
-            //    É seguro porque o Google confirmou que o e-mail é dessa pessoa.
+          ? // 2. Já existe conta com esse e-mail. O Google confirmou que o e-mail
+            //    é de quem está entrando agora, mas a senha cadastrada antes não
+            //    prova nada: o cadastro não confirma o e-mail, então qualquer um
+            //    poderia ter criado a conta com o e-mail de outra pessoa.
+            //    Por isso, ao ligar o Google: apagamos a senha antiga e subimos a
+            //    versão da sessão, o que derruba os logins abertos. Quem criou a
+            //    conta com o e-mail alheio perde o acesso, e o dono fica com ela.
             await prisma.user.update({
               where: { id: mesmoEmail.id },
-              data: { googleId: conta.googleId },
+              data: {
+                googleId: conta.googleId,
+                senhaHash: null,
+                versaoDaSessao: { increment: 1 },
+              },
             })
           : // 3. Primeira vez: cria a conta, sem senha
             await prisma.user.create({
@@ -160,7 +169,7 @@ export async function authRoutes(app: FastifyInstance) {
             });
       }
 
-      await criarSessao(reply, user.id);
+      await criarSessao(reply, user);
 
       return usuarioPublico(user);
     }

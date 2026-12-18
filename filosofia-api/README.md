@@ -49,9 +49,18 @@ O login fica num cookie `httpOnly` com um JWT válido por 7 dias. As senhas são
 - `npm run build`: compila para `dist/`
 - `npm start`: roda a versão compilada
 - `npm run typecheck`: confere os tipos sem gerar arquivos
-- `npm run db:migrate`: aplica mudanças do `prisma/schema.prisma` no banco
+- `npm run db:migrate`: cria e aplica migrations a partir do `prisma/schema.prisma` (desenvolvimento)
+- `npm run db:deploy`: só aplica as migrations que já existem (produção)
 - `npm run db:seed`: salva no banco as filosofias de `prisma/data/philosophies.ts`
 - `npm run db:studio`: abre uma tela no navegador para ver e editar o banco
+
+## Publicação
+
+A API roda no [Render](https://render.com) (plano grátis) e o banco no [Neon](https://neon.tech). A receita do serviço está no `render.yaml`, na raiz do repositório: a cada push na `main`, o Render instala, compila, aplica as migrations (`db:deploy`) e roda o seed.
+
+Variáveis no Render: `DATABASE_URL` (do Neon), `JWT_SECRET` (gerado pelo Render), `FRONTEND_URL`, `NODE_ENV=production` e, se usar, `GOOGLE_CLIENT_ID`. Em produção não existe `.env`: o `npm start` usa `--env-file-if-exists` e lê as variáveis do painel.
+
+No plano grátis o serviço dorme depois de 15 minutos sem visitas, e a primeira chamada demora uns 30 segundos.
 
 ## Estrutura
 

@@ -42,6 +42,9 @@ model User {
   senhaHash String?
   // Identificador da conta Google ("sub" do token). Vazio para quem só usa senha
   googleId  String?  @unique
+  // Sobe de 1 em 1 para derrubar todos os logins abertos dessa conta.
+  // O número vai dentro do JWT; se não bater com o do banco, o token não vale mais
+  versaoDaSessao Int @default(0)
   criadoEm  DateTime @default(now())
 
   favoritos Favorite[]

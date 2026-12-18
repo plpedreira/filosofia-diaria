@@ -4,6 +4,7 @@ import jwt from "@fastify/jwt";
 import rateLimit from "@fastify/rate-limit";
 
 import { env } from "../env.js";
+import { prisma } from "../lib/prisma.js";
 
 // Como o login funciona:
 // 1. Depois de conferir a senha (ou o Google), a API cria um JWT, um
@@ -11,7 +12,8 @@ import { env } from "../env.js";
 // 2. O JWT vai num cookie httpOnly: o navegador guarda e manda sozinho em
 //    toda chamada, e o JavaScript da página não consegue ler. Assim, um
 //    script malicioso na página não tem como roubar o login.
-// 3. Nas rotas protegidas, o preHandler "autenticar" confere a assinatura.
+// 3. Nas rotas protegidas, o preHandler "autenticar" confere a assinatura
+//    e se a sessão não foi derrubada (versaoDaSessao, veja schema.prisma).
 
 export const NOME_DO_COOKIE = "filosofia_token";
 const SETE_DIAS_EM_SEGUNDOS = 7 * 24 * 60 * 60;
@@ -20,8 +22,9 @@ const SETE_DIAS_EM_SEGUNDOS = 7 * 24 * 60 * 60;
 // request.user passa a ter depois do jwtVerify
 declare module "@fastify/jwt" {
   interface FastifyJWT {
-    payload: { sub: string };
-    user: { sub: string };
+    payload: { sub: string; v: number };
+    // v pode faltar em tokens criados antes dessa mudança: vale como 0
+    user: { sub: string; v?: number };
   }
 }
 
@@ -43,8 +46,14 @@ export const opcoesDoCookie = {
   secure: env.producao,
 };
 
-export async function criarSessao(reply: FastifyReply, userId: string) {
-  const token = await reply.jwtSign({ sub: userId }, { expiresIn: "7d" });
+export async function criarSessao(
+  reply: FastifyReply,
+  user: { id: string; versaoDaSessao: number }
+) {
+  const token = await reply.jwtSign(
+    { sub: user.id, v: user.versaoDaSessao },
+    { expiresIn: "7d" }
+  );
 
   reply.setCookie(NOME_DO_COOKIE, token, {
     ...opcoesDoCookie,
@@ -88,6 +97,20 @@ export async function registrarAuth(app: FastifyInstance) {
     try {
       await request.jwtVerify();
     } catch {
+      return reply.code(401).send({ mensagem: "Faça login para continuar." });
+    }
+
+    // A assinatura confere, mas o login pode ter sido derrubado depois de
+    // criado (o JWT sozinho vale 7 dias). Comparamos a versão do token com
+    // a do banco: se a conta sumiu ou a versão mudou, o token não vale mais.
+    const user = await prisma.user.findUnique({
+      where: { id: request.user.sub },
+      select: { versaoDaSessao: true },
+    });
+
+    if (!user || user.versaoDaSessao !== (request.user.v ?? 0)) {
+      encerrarSessao(reply);
+
       return reply.code(401).send({ mensagem: "Faça login para continuar." });
     }
   });
