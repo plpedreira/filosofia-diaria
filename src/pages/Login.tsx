@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import GoogleButton from "../components/GoogleButton";
+import PasswordInput from "../components/PasswordInput";
 import { mensagemDeErro } from "../services/api";
 import type { AuthState } from "../hooks/useAuth";
 import type { Tema } from "../hooks/useTheme";
@@ -83,7 +84,7 @@ function Login({
 
   return (
     <div className="app">
-      <main className="main">
+      <main className="main auth-page">
         <header className="page-heading">
           <span className="eyebrow">Sua conta</span>
           <h1>{cadastrando ? "Criar conta" : "Entrar"}</h1>
@@ -158,8 +159,7 @@ function Login({
 
             <label>
               Senha
-              <input
-                type="password"
+              <PasswordInput
                 value={senha}
                 onChange={(evento) => setSenha(evento.target.value)}
                 // Ajuda o gerenciador de senhas a sugerir ou preencher
