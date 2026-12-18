@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Favorites from "./pages/Favorites";
 import About from "./pages/About";
+import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Navbar from "./components/Navbar";
@@ -114,6 +115,8 @@ function App() {
         />
 
         <Route path="/sobre" element={<About />} />
+
+        <Route path="/privacidade" element={<Privacy />} />
 
         <Route
           path="/entrar"
