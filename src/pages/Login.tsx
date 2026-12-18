@@ -31,7 +31,10 @@ function Login({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [modo, setModo] = useState<Modo>("entrar");
+  // Quem mandou para cá pode pedir para abrir já em "Criar conta"
+  const estado = location.state as { de?: string; modo?: Modo } | null;
+
+  const [modo, setModo] = useState<Modo>(estado?.modo ?? "entrar");
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -39,8 +42,7 @@ function Login({
   const [enviando, setEnviando] = useState(false);
 
   // Quem mandou para cá (ex.: a página de Favoritos) pode pedir para voltar
-  const destino =
-    (location.state as { de?: string } | null)?.de ?? "/favoritos";
+  const destino = estado?.de ?? "/favoritos";
 
   // Já está logado: não faz sentido mostrar o formulário
   if (auth.status === "logado" && !enviando) {
@@ -184,6 +186,11 @@ function Login({
               {enviando ? "Aguarde..." : cadastrando ? "Criar conta" : "Entrar"}
             </button>
           </form>
+
+          <p className="auth-card__hint auth-legal">
+            Ao continuar, você concorda com a nossa{" "}
+            <Link to="/privacidade">Política de Privacidade</Link>.
+          </p>
         </section>
 
         <Link to="/" className="auth-back">

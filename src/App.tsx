@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Favorites from "./pages/Favorites";
@@ -9,6 +9,7 @@ import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Navbar from "./components/Navbar";
 import Toast from "./components/Toast";
+import ConviteConta from "./components/ConviteConta";
 import ScrollToTop from "./components/ScrollToTop";
 import { useAuth } from "./hooks/useAuth";
 import { useFavorites } from "./hooks/useFavorites";
@@ -18,8 +19,39 @@ import type { Philosophy } from "./types/philosophy";
 import type { ToastData } from "./types/toast";
 import type { Usuario } from "./types/usuario";
 import { mensagemDeErro } from "./services/api";
+import { conviteJaVisto, marcarConviteVisto } from "./services/conviteStorage";
 
 import "./App.css";
+
+// Fica dentro do BrowserRouter para poder usar o useNavigate.
+// Nas duas escolhas o favorito é salvo (no navegador); quem cria a conta
+// leva esse favorito junto, porque no login o navegador é importado.
+function ConviteFavorito({
+  onFavoritar,
+  onFechar,
+}: {
+  onFavoritar: () => void;
+  onFechar: () => void;
+}) {
+  const navigate = useNavigate();
+
+  function escolher(criarConta: boolean) {
+    marcarConviteVisto();
+    onFechar();
+    onFavoritar();
+
+    if (criarConta) {
+      navigate("/entrar", { state: { de: "/favoritos", modo: "cadastrar" } });
+    }
+  }
+
+  return (
+    <ConviteConta
+      onCriarConta={() => escolher(true)}
+      onConvidado={() => escolher(false)}
+    />
+  );
+}
 
 function App() {
   const { auth, entrar, cadastrar, entrarComGoogle, sair } = useAuth();
@@ -27,6 +59,8 @@ function App() {
   const { estado, tentarDeNovo } = usePhilosophies();
   const { tema, alternarTema } = useTheme();
   const [toast, setToast] = useState<ToastData | null>(null);
+  // Filosofia que o visitante tentou favoritar enquanto o convite está aberto
+  const [convite, setConvite] = useState<Philosophy | null>(null);
 
   // useCallback mantém a mesma função entre renderizações,
   // assim o timer do Toast não reinicia à toa.
@@ -41,6 +75,16 @@ function App() {
   // O coração muda na hora; se a API recusar, o hook desfaz a mudança
   // e aqui avisamos o que aconteceu.
   async function alternarFavorito(philosophy: Philosophy) {
+    // Primeiro favorito de quem não entrou: antes, pergunta se quer uma conta
+    if (
+      auth.status === "anonimo" &&
+      !isFavorito(philosophy.id) &&
+      !conviteJaVisto()
+    ) {
+      setConvite(philosophy);
+      return;
+    }
+
     try {
       if (isFavorito(philosophy.id)) {
         const promessa = remover(philosophy.id);
@@ -87,6 +131,13 @@ function App() {
       />
 
       {toast && <Toast key={toast.id} toast={toast} onClose={fecharToast} />}
+
+      {convite && (
+        <ConviteFavorito
+          onFavoritar={() => alternarFavorito(convite)}
+          onFechar={() => setConvite(null)}
+        />
+      )}
 
       <Routes>
         <Route

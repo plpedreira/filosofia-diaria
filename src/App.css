@@ -856,6 +856,10 @@
   justify-content: center;
 
   min-height: 44px;
+
+  /* O botão vem num iframe do Google. Com o site em color-scheme dark,
+     o navegador pinta o fundo do iframe de branco; light deixa transparente */
+  color-scheme: light;
 }
 
 /* Linha com "ou com e-mail" no meio */
@@ -1149,5 +1153,139 @@
 
   .notification {
     top: 104px;
+  }
+}
+
+/* =========================
+   CONVITE PARA CRIAR CONTA
+========================= */
+
+/* Link da Política de Privacidade embaixo do formulário de entrar */
+.auth-legal {
+  margin: 0;
+}
+
+.auth-legal a {
+  color: var(--accent);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background: rgba(8, 12, 10, 0.55);
+  backdrop-filter: blur(3px);
+
+  animation: modal-aparecer 0.2s ease;
+}
+
+.modal {
+  display: grid;
+  gap: 14px;
+
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 28px 26px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+
+  text-align: center;
+}
+
+.modal__icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+
+  border-radius: 50%;
+
+  background: var(--accent-bg);
+  color: var(--accent);
+
+  font-size: 22px;
+}
+
+.modal h2 {
+  margin: 0;
+
+  font-size: 24px;
+}
+
+.modal p {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.modal__actions {
+  display: grid;
+  gap: 10px;
+
+  margin-top: 8px;
+}
+
+.modal__primary,
+.modal__secondary {
+  padding: 12px 22px;
+
+  border-radius: var(--radius-pill);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.modal__primary {
+  border: 0;
+
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.modal__primary:hover {
+  background: var(--accent-strong);
+}
+
+.modal__secondary {
+  border: 1px solid var(--border-strong);
+
+  background: transparent;
+  color: var(--text-soft);
+}
+
+.modal__secondary:hover {
+  background: var(--surface-hover);
+}
+
+@keyframes modal-aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop {
+    animation: none;
   }
 }

@@ -69,11 +69,12 @@ function About() {
           <h2>Sobre mim</h2>
 
           <p>
-            Sou Pedro Lucas, estudante de Ciência da Computação e desenvolvedor
-            web. Criei o Filosofia Diária para aprender construindo algo de
-            verdade: um site em React e TypeScript, com uma API em Node, banco
-            Postgres e login, tudo publicado na nuvem. Cada parte do projeto foi
-            uma chance de praticar e evoluir como desenvolvedor.
+            Sou Pedro Lucas, formado em Ciência da Computação e estudante de
+            desenvolvimento web. Criei o Filosofia Diária para aprender
+            construindo algo de verdade: um site em React e TypeScript, com uma
+            API em Node, banco Postgres e login, tudo publicado na nuvem. Cada
+            parte do projeto foi uma chance de praticar e evoluir como
+            desenvolvedor.
           </p>
 
           <div className="social-links">
