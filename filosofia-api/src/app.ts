@@ -12,10 +12,15 @@ import { philosophyRoutes } from "./routes/philosophies.js";
 export async function buildApp() {
   const app = Fastify({
     logger: true,
-    // Em produção a API costuma ficar atrás de um proxy (Render, Railway...).
-    // Isso faz o request.ip ser o IP real de quem chamou, e não o do proxy,
-    // senão o limite de tentativas valeria para todo mundo junto.
-    trustProxy: env.producao,
+    // No Render, a API fica atrás do proxy dele, que ACRESCENTA no fim do
+    // cabeçalho X-Forwarded-For o IP de quem se conectou. O começo desse
+    // cabeçalho vem de quem chamou e pode ser inventado.
+    // Com trustProxy: true, o Fastify usava o primeiro IP da lista, que é
+    // falsificável: bastava mandar um IP diferente a cada tentativa para
+    // escapar do limite. Com 1, ele confia só em um proxy (o do Render) e
+    // usa o último IP da lista, que ninguém de fora consegue trocar.
+    // (A função diz "confio só no primeiro salto"; é o mesmo que o número 1.)
+    trustProxy: env.producao ? (_endereco: string, salto: number) => salto < 1 : false,
   });
 
   // O React roda em outra porta, então o navegador bloquearia as chamadas.
@@ -55,6 +60,20 @@ export async function buildApp() {
     reply.log.error(erro);
 
     return reply.code(500).send({ mensagem: "Erro interno. Tente de novo daqui a pouco." });
+  });
+
+  // Cabeçalhos de segurança em toda resposta. A API só devolve JSON, então
+  // pode ser bem restrita: nada de ser carregada dentro de outra página
+  // (frame), nem de o navegador "adivinhar" outro tipo de arquivo.
+  app.addHook("onSend", async (_request, reply) => {
+    reply.header("X-Content-Type-Options", "nosniff");
+    reply.header("X-Frame-Options", "DENY");
+    reply.header("Referrer-Policy", "no-referrer");
+    reply.header("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
+    reply.header("Cross-Origin-Resource-Policy", "same-site");
+    if (env.producao) {
+      reply.header("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
   });
 
   // Cookies, JWT, limite de tentativas e o preHandler "autenticar"
