@@ -176,7 +176,6 @@ function App() {
           element={
             <Login
               auth={auth}
-              tema={tema}
               onEntrar={entrar}
               onCadastrar={cadastrar}
               onEntrarComGoogle={entrarComGoogle}

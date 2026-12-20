@@ -1,28 +1,24 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import GoogleButton from "../components/GoogleButton";
 import PasswordInput from "../components/PasswordInput";
 import { mensagemDeErro } from "../services/api";
+import { googleLigado, lerRetornoGoogle, limparRetornoGoogle } from "../services/googleLogin";
 import type { AuthState } from "../hooks/useAuth";
-import type { Tema } from "../hooks/useTheme";
 import type { Usuario } from "../types/usuario";
 
 type Modo = "entrar" | "cadastrar";
 
 type LoginProps = {
   auth: AuthState;
-  tema: Tema;
   onEntrar: (email: string, senha: string) => Promise<Usuario>;
   onCadastrar: (nome: string, email: string, senha: string) => Promise<Usuario>;
   onEntrarComGoogle: (credential: string) => Promise<Usuario>;
   onBoasVindas: (usuario: Usuario) => void;
 };
 
-const googleLigado = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
-
 function Login({
   auth,
-  tema,
   onEntrar,
   onCadastrar,
   onEntrarComGoogle,
@@ -34,15 +30,39 @@ function Login({
   // Quem mandou para cá pode pedir para abrir já em "Criar conta"
   const estado = location.state as { de?: string; modo?: Modo } | null;
 
+  // Voltando da página do Google? (a resposta vem no fim do endereço)
+  const [retornoGoogle] = useState(lerRetornoGoogle);
+
   const [modo, setModo] = useState<Modo>(estado?.modo ?? "entrar");
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
-  const [erro, setErro] = useState<string | null>(null);
-  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState<string | null>(
+    retornoGoogle?.tipo === "erro" ? retornoGoogle.mensagem : null
+  );
+  // Com o token do Google na mão, já começa em "Aguarde..."
+  const [enviando, setEnviando] = useState(retornoGoogle?.tipo === "token");
 
   // Quem mandou para cá (ex.: a página de Favoritos) pode pedir para voltar
   const destino = estado?.de ?? "/favoritos";
+
+  // Voltando da página do Google: limpa o endereço e, se veio o token,
+  // entra. O destino vem guardado de antes de sair do site.
+  // (a ref evita usar o token duas vezes, se o efeito rodar de novo)
+  const googleUsado = useRef(false);
+
+  useEffect(() => {
+    if (!retornoGoogle || googleUsado.current) return;
+    googleUsado.current = true;
+
+    limparRetornoGoogle();
+
+    if (retornoGoogle.tipo === "token") {
+      tentar(() => onEntrarComGoogle(retornoGoogle.credential), retornoGoogle.destino);
+    }
+    // Só uma vez, quando a página abre
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Já está logado: não faz sentido mostrar o formulário
   if (auth.status === "logado" && !enviando) {
@@ -56,14 +76,14 @@ function Login({
 
   // Todas as formas de entrar passam por aqui: mostra o "carregando",
   // trata o erro e, se der certo, volta para a página de destino
-  async function tentar(acao: () => Promise<Usuario>) {
+  async function tentar(acao: () => Promise<Usuario>, irPara = destino) {
     setErro(null);
     setEnviando(true);
 
     try {
       const usuario = await acao();
       onBoasVindas(usuario);
-      navigate(destino, { replace: true });
+      navigate(irPara, { replace: true });
     } catch (falha) {
       setErro(mensagemDeErro(falha));
     } finally {
@@ -120,12 +140,7 @@ function Login({
 
           {googleLigado && (
             <>
-              <GoogleButton
-                tema={tema}
-                onCredential={(credential) =>
-                  tentar(() => onEntrarComGoogle(credential))
-                }
-              />
+              <GoogleButton destino={destino} disabled={enviando} />
 
               <div className="auth-divider">
                 <span>ou com e-mail</span>
