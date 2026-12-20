@@ -12,9 +12,9 @@ datasource db {
 
 model Philosophy {
   // Mesmo id de texto usado no frontend (ex.: "amor-fati")
-  id              String     @id
+  id              String   @id
   // Posição na sequência da "filosofia do dia" (1, 2, 3...)
-  ordem           Int        @unique
+  ordem           Int      @unique
   titulo          String
   resumo          String
   texto           String
@@ -24,7 +24,7 @@ model Philosophy {
   autor           String?
   // Nome do artigo na Wikipedia em português, usado no "saiba mais"
   wikipediaTitulo String?
-  criadoEm        DateTime   @default(now())
+  criadoEm        DateTime @default(now())
 
   favoritos Favorite[]
 
@@ -34,20 +34,21 @@ model Philosophy {
 // Uma conta pode entrar com e-mail e senha, com o Google, ou com os dois
 // (quando alguém que já tem senha entra pelo Google com o mesmo e-mail).
 model User {
-  id        String   @id @default(uuid())
-  nome      String
+  id             String   @id @default(uuid())
+  nome           String
   // Sempre salvo em minúsculas, para "Ana@x.com" e "ana@x.com" serem a mesma conta
-  email     String   @unique
+  email          String   @unique
   // Vazio para quem só usa o Google
-  senhaHash String?
+  senhaHash      String?
   // Identificador da conta Google ("sub" do token). Vazio para quem só usa senha
-  googleId  String?  @unique
+  googleId       String?  @unique
   // Sobe de 1 em 1 para derrubar todos os logins abertos dessa conta.
   // O número vai dentro do JWT; se não bater com o do banco, o token não vale mais
-  versaoDaSessao Int @default(0)
-  criadoEm  DateTime @default(now())
+  versaoDaSessao Int      @default(0)
+  criadoEm       DateTime @default(now())
 
-  favoritos Favorite[]
+  favoritos          Favorite[]
+  pedidosDeNovaSenha PasswordReset[]
 
   @@map("users")
 }
@@ -64,4 +65,21 @@ model Favorite {
   // A dupla é a chave: o mesmo usuário não favorita a mesma filosofia duas vezes
   @@id([userId, philosophyId])
   @@map("favorites")
+}
+
+// Pedido de "esqueci a senha". O link do e-mail leva um código aleatório;
+// aqui guardamos só o hash dele (como uma senha), então quem lesse o banco
+// não conseguiria usar os links. Cada código vale uma vez e por pouco tempo.
+model PasswordReset {
+  id        String   @id @default(uuid())
+  userId    String
+  // sha256 do código do link
+  tokenHash String   @unique
+  expiraEm  DateTime
+  criadoEm  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_resets")
 }

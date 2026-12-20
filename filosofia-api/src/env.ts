@@ -31,6 +31,11 @@ export const env = {
   jwtSecret: segredoDoJwt(),
   // Opcional: sem ele, a API funciona e só o login com Google fica desligado
   googleClientId: process.env.GOOGLE_CLIENT_ID || null,
+  // Envio de e-mails (Brevo), usado no "esqueci a senha". Sem eles, em
+  // desenvolvimento o link aparece no log; em produção o pedido falha no log
+  brevoApiKey: process.env.BREVO_API_KEY || null,
+  // Endereço que aparece como remetente. Precisa estar verificado na Brevo
+  emailRemetente: process.env.EMAIL_REMETENTE || null,
   // Em produção o cookie de login exige HTTPS (veja plugins/auth.ts)
   producao: process.env.NODE_ENV === "production",
 };

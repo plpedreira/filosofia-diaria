@@ -52,6 +52,13 @@ export function useAuth() {
     return usuario;
   }, []);
 
+  // Criar uma nova senha pelo link do e-mail também já deixa logado
+  const redefinirSenha = useCallback(async (token: string, senha: string) => {
+    const usuario = await api.redefinirSenha(token, senha);
+    setAuth({ status: "logado", usuario });
+    return usuario;
+  }, []);
+
   const sair = useCallback(async () => {
     try {
       await api.sair();
@@ -61,5 +68,5 @@ export function useAuth() {
     }
   }, []);
 
-  return { auth, entrar, cadastrar, entrarComGoogle, sair };
+  return { auth, entrar, cadastrar, entrarComGoogle, redefinirSenha, sair };
 }

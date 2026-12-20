@@ -1042,6 +1042,47 @@
   color: var(--accent);
 }
 
+/* "Esqueci a senha" embaixo do campo de senha */
+.auth-forgot {
+  width: fit-content;
+  margin: -6px 0 0;
+
+  color: var(--accent);
+
+  font-size: 13px;
+}
+
+.auth-form__error a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Aviso de "enviamos o link" e de link incompleto */
+.auth-success {
+  display: grid;
+  gap: 14px;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.auth-success p {
+  margin: 0;
+}
+
+.auth-success .auth-card__hint {
+  margin: 0;
+  text-align: left;
+}
+
+/* Link com cara de botão (ex.: "Pedir um novo link") */
+.auth-button-link {
+  display: block;
+
+  text-align: center;
+  text-decoration: none;
+}
+
 /* Aviso na página de Favoritos para quem não entrou */
 .account-hint {
   margin: 26px 0 0;

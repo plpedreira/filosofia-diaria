@@ -172,8 +172,12 @@ function Login({
               />
             </label>
 
-            {cadastrando && (
+            {cadastrando ? (
               <p className="auth-card__hint">Use pelo menos 8 caracteres.</p>
+            ) : (
+              <Link to="/esqueci-senha" state={{ email }} className="auth-forgot">
+                Esqueci a senha
+              </Link>
             )}
 
             {erro && (

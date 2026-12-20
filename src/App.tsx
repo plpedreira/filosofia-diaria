@@ -7,6 +7,8 @@ import About from "./pages/About";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
+import EsqueciSenha from "./pages/EsqueciSenha";
+import RedefinirSenha from "./pages/RedefinirSenha";
 import Navbar from "./components/Navbar";
 import Toast from "./components/Toast";
 import ConviteConta from "./components/ConviteConta";
@@ -54,7 +56,7 @@ function ConviteFavorito({
 }
 
 function App() {
-  const { auth, entrar, cadastrar, entrarComGoogle, sair } = useAuth();
+  const { auth, entrar, cadastrar, entrarComGoogle, redefinirSenha, sair } = useAuth();
   const { favoritos, isFavorito, adicionar, remover } = useFavorites(auth);
   const { estado, tentarDeNovo } = usePhilosophies();
   const { tema, alternarTema } = useTheme();
@@ -179,6 +181,20 @@ function App() {
               onCadastrar={cadastrar}
               onEntrarComGoogle={entrarComGoogle}
               onBoasVindas={darBoasVindas}
+            />
+          }
+        />
+
+        <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+
+        <Route
+          path="/redefinir-senha"
+          element={
+            <RedefinirSenha
+              onRedefinir={redefinirSenha}
+              onPronto={(usuario) =>
+                mostrarToast(`Senha nova salva. Bem-vindo de volta, ${usuario.nome.split(" ")[0]}!`, "sucesso")
+              }
             />
           }
         />

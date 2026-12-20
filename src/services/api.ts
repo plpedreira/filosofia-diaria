@@ -119,6 +119,22 @@ export function entrarComGoogle(credential: string) {
   return requisicao<Usuario>("/auth/google", { method: "POST", body: { credential } });
 }
 
+// Esqueci a senha: a API manda um link para o e-mail (se ele tiver conta)
+export function pedirNovaSenha(email: string) {
+  return requisicao<{ mensagem: string }>("/auth/forgot-password", {
+    method: "POST",
+    body: { email },
+  });
+}
+
+// token: o código que veio no link do e-mail
+export function redefinirSenha(token: string, senha: string) {
+  return requisicao<Usuario>("/auth/reset-password", {
+    method: "POST",
+    body: { token, senha },
+  });
+}
+
 export function sair() {
   return requisicao<void>("/auth/logout", { method: "POST" });
 }
