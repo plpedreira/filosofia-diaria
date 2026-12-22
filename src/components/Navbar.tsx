@@ -32,6 +32,8 @@ function Navbar({ totalFavoritos, tema, onToggleTema, auth, onSair }: NavbarProp
             Início
           </NavLink>
 
+          <NavLink to="/explorar">Explorar</NavLink>
+
           <NavLink to="/favoritos">
             Favoritos
             {totalFavoritos > 0 && (

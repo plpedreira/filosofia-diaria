@@ -1,0 +1,59 @@
+/* =========================
+   PERFIL
+========================= */
+
+.profile__enter {
+  margin: 0 0 24px;
+}
+
+.profile-list {
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--surface);
+}
+
+.profile-list > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 54px;
+  padding: 0 20px;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--text);
+
+  font: inherit;
+  font-size: 16px;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.profile-list > * + * {
+  border-top: 1px solid var(--border);
+}
+
+.profile-list > *:hover {
+  background: var(--surface-hover);
+}
+
+.profile-list > *:focus-visible {
+  outline-offset: -3px;
+}
+
+.profile-list span {
+  color: var(--text-muted);
+
+  font-size: 15px;
+}
+
+.profile-list .profile-list__exit {
+  color: var(--earth);
+}

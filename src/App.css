@@ -1152,41 +1152,39 @@
 
 @media (max-width: 600px) {
   .app {
-    padding: 36px 16px 60px;
+    padding: 36px 16px calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 32px);
   }
 
   .header {
     margin-bottom: 30px;
   }
 
+  /* No celular a navegação fica no menu de baixo (BottomNav).
+     Aqui em cima sobram só o logo no centro e o botão de tema. */
   .navbar {
-    padding: 12px 16px;
-    gap: 12px;
+    justify-content: center;
+
+    height: calc(var(--top-bar-height) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 16px 0;
   }
 
-  .navbar a {
-    font-size: 14px;
-    white-space: nowrap;
+  .navbar__links,
+  .navbar__user {
+    display: none;
   }
 
-  .navbar .navbar__logo {
-    font-size: 16px;
-    gap: 8px;
-  }
-
-  .navbar__right,
-  .navbar__links {
-    gap: 14px;
+  .navbar__right {
+    position: absolute;
+    right: 10px;
   }
 
   .theme-toggle {
-    width: 32px;
-    height: 32px;
-  }
+    width: 44px;
+    height: 44px;
 
-  /* No celular, mostra só o botão Sair (o nome ocuparia muito espaço) */
-  .navbar__user span {
-    display: none;
+    border: 0;
+
+    background: transparent;
   }
 
   .auth-card {
@@ -1218,30 +1216,12 @@
   }
 
   .notification {
-    top: 66px;
+    top: calc(var(--top-bar-height) + env(safe-area-inset-top) + 10px);
     left: 15px;
     right: 15px;
   }
 }
 
-
-/* =========================
-   CELULARES PEQUENOS
-   Abaixo de 480px o logo fica em cima e os links embaixo
-========================= */
-
-@media (max-width: 480px) {
-  .navbar {
-    flex-direction: column;
-    gap: 10px;
-
-    padding: 12px 16px 12px;
-  }
-
-  .notification {
-    top: 104px;
-  }
-}
 
 /* =========================
    CONVITE PARA CRIAR CONTA

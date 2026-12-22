@@ -1,0 +1,56 @@
+/* =========================
+   PÁGINA DE UMA FILOSOFIA
+========================= */
+
+.philosophy-page.app {
+  padding-top: 24px;
+}
+
+.philosophy-page__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  min-height: 44px;
+  margin-left: -6px;
+  padding: 0 10px 0 0;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.back-button:hover {
+  color: var(--text);
+}
+
+.related {
+  margin-top: 44px;
+}
+
+.related h2 {
+  margin: 0 0 18px;
+
+  font-size: 26px;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 600px) {
+  .philosophy-page.app {
+    padding-top: 8px;
+  }
+}

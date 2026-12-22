@@ -37,7 +37,8 @@ function Privacy() {
 
           <p>
             Quem usa o site sem conta não tem nenhum dado guardado por nós: os
-            favoritos e o tema (claro ou escuro) ficam só no seu navegador.
+            favoritos, as filosofias que você marcou como “não gostei” e o tema
+            (claro ou escuro) ficam só no seu navegador.
           </p>
         </section>
 

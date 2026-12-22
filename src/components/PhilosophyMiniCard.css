@@ -1,0 +1,110 @@
+/* =========================
+   CARTÃO PEQUENO (Favoritos e relacionadas)
+========================= */
+
+.mini-card {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding: 20px 10px 20px 22px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+
+  transition: border-color 0.2s ease;
+}
+
+.mini-card:hover {
+  border-color: var(--border-strong);
+}
+
+.mini-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-card h3 {
+  margin: 0 0 4px;
+
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mini-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* O link cobre o cartão inteiro */
+.mini-card h3 a::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: var(--radius-lg);
+}
+
+.mini-card__meta {
+  margin: 0 0 8px;
+
+  color: var(--text-muted);
+
+  font-size: 14px;
+}
+
+.mini-card__resume {
+  margin: 0;
+
+  color: var(--accent);
+
+  font-family: var(--font-reading);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Botão de coração, com área de toque de 44px */
+.heart-button {
+  /* Fica por cima do link que cobre o cartão */
+  position: relative;
+  z-index: 1;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--text-muted);
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.heart-button:hover,
+.heart-button[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.heart-button:active {
+  transform: scale(0.85);
+}

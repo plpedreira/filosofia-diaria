@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Favorites from "./pages/Favorites";
+import Explore from "./pages/Explore";
+import PhilosophyPage from "./pages/PhilosophyPage";
+import Profile from "./pages/Profile";
 import About from "./pages/About";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
@@ -10,10 +13,12 @@ import Login from "./pages/Login";
 import EsqueciSenha from "./pages/EsqueciSenha";
 import RedefinirSenha from "./pages/RedefinirSenha";
 import Navbar from "./components/Navbar";
+import BottomNav from "./components/BottomNav";
 import Toast from "./components/Toast";
 import ConviteConta from "./components/ConviteConta";
 import ScrollToTop from "./components/ScrollToTop";
 import { useAuth } from "./hooks/useAuth";
+import { useDispensadas } from "./hooks/useDispensadas";
 import { useFavorites } from "./hooks/useFavorites";
 import { usePhilosophies } from "./hooks/usePhilosophies";
 import { useTheme } from "./hooks/useTheme";
@@ -58,6 +63,7 @@ function ConviteFavorito({
 function App() {
   const { auth, entrar, cadastrar, entrarComGoogle, redefinirSenha, sair } = useAuth();
   const { favoritos, isFavorito, adicionar, remover } = useFavorites(auth);
+  const { dispensadas, dispensar, recuperar, recuperarTodas } = useDispensadas();
   const { estado, tentarDeNovo } = usePhilosophies();
   const { tema, alternarTema } = useTheme();
   const [toast, setToast] = useState<ToastData | null>(null);
@@ -72,11 +78,12 @@ function App() {
     setToast({ id: Date.now(), mensagem, tipo });
   }
 
-  // Fica no App porque é usada pela Home e pela página de Favoritos,
-  // e as duas precisam mostrar o mesmo toast.
+  // Fica no App porque é usada por várias páginas, e todas precisam
+  // mostrar o mesmo toast. No Explorar o aviso fica desligado: o cartão
+  // saindo da tela já mostra o que aconteceu.
   // O coração muda na hora; se a API recusar, o hook desfaz a mudança
   // e aqui avisamos o que aconteceu.
-  async function alternarFavorito(philosophy: Philosophy) {
+  async function alternarFavorito(philosophy: Philosophy, comAviso = true) {
     // Primeiro favorito de quem não entrou: antes, pergunta se quer uma conta
     if (
       auth.status === "anonimo" &&
@@ -90,11 +97,11 @@ function App() {
     try {
       if (isFavorito(philosophy.id)) {
         const promessa = remover(philosophy.id);
-        mostrarToast(`${philosophy.titulo} saiu dos favoritos`, "neutro");
+        if (comAviso) mostrarToast(`${philosophy.titulo} saiu dos favoritos`, "neutro");
         await promessa;
       } else {
         const promessa = adicionar(philosophy.id);
-        mostrarToast(`${philosophy.titulo} foi para os favoritos`, "sucesso");
+        if (comAviso) mostrarToast(`${philosophy.titulo} foi para os favoritos`, "sucesso");
         await promessa;
       }
     } catch (erro) {
@@ -132,6 +139,8 @@ function App() {
         onSair={sairDaConta}
       />
 
+      <BottomNav totalFavoritos={totalFavoritos} />
+
       {toast && <Toast key={toast.id} toast={toast} onClose={fecharToast} />}
 
       {convite && (
@@ -163,6 +172,47 @@ function App() {
               favoritos={favoritos}
               onToggleFavorito={alternarFavorito}
               logado={auth.status === "logado"}
+            />
+          }
+        />
+
+        <Route
+          path="/explorar"
+          element={
+            <Explore
+              estado={estado}
+              onRetry={tentarDeNovo}
+              favoritos={favoritos}
+              dispensadas={dispensadas}
+              onToggleFavorito={(philosophy) => alternarFavorito(philosophy, false)}
+              onDispensar={dispensar}
+              onRecuperar={recuperar}
+              onRecuperarTodas={recuperarTodas}
+            />
+          }
+        />
+
+        <Route
+          path="/filosofia/:id"
+          element={
+            <PhilosophyPage
+              estado={estado}
+              onRetry={tentarDeNovo}
+              isFavorito={isFavorito}
+              onToggleFavorito={alternarFavorito}
+              dispensadas={dispensadas}
+            />
+          }
+        />
+
+        <Route
+          path="/perfil"
+          element={
+            <Profile
+              auth={auth}
+              onSair={sairDaConta}
+              tema={tema}
+              onToggleTema={alternarTema}
             />
           }
         />

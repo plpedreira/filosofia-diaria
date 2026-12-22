@@ -1,0 +1,299 @@
+/* =========================
+   EXPLORAR (cartões de arrastar)
+========================= */
+
+/* O cartão voando para fora não pode alargar a página */
+.explore {
+  overflow-x: clip;
+}
+
+.explore__main {
+  max-width: 460px;
+}
+
+.explore__title {
+  margin: 0 0 20px;
+
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.deck {
+  position: relative;
+
+  height: 480px;
+}
+
+.swipe-card {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 32px 28px 26px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+
+  text-align: center;
+
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  /* Na vertical o navegador rola a página; na horizontal quem manda é o cartão */
+  touch-action: pan-y;
+
+  transform: translateX(var(--dx, 0)) rotate(var(--giro, 0deg));
+  transition:
+    transform 0.24s ease-out,
+    opacity 0.24s ease-out;
+}
+
+/* Com o dedo na tela o cartão segue na hora, sem transição */
+.swipe-card--arrastando {
+  cursor: grabbing;
+
+  transition: none;
+}
+
+.swipe-card--gostei {
+  opacity: 0;
+
+  transform: translateX(120%) rotate(18deg);
+}
+
+.swipe-card--nao-gostei {
+  opacity: 0;
+
+  transform: translateX(-120%) rotate(-18deg);
+}
+
+/* O próximo cartão espera atrás, um pouco menor */
+.swipe-card--atras {
+  transform: translateY(12px) scale(0.95);
+
+  pointer-events: none;
+}
+
+.swipe-card__meta {
+  margin: 0;
+
+  color: var(--earth);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.swipe-card h2 {
+  margin: 12px 0;
+
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.swipe-card__resume {
+  margin: 0 0 18px;
+
+  color: var(--accent);
+
+  font-family: var(--font-reading);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* O começo do texto ocupa o que sobrar e some aos poucos embaixo */
+.swipe-card__text {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+
+  color: var(--text-soft);
+
+  font-family: var(--font-reading);
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+  /* Mantém as quebras de parágrafo do texto */
+  white-space: pre-line;
+
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.swipe-card__open {
+  margin-top: 14px;
+
+  color: var(--accent);
+
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Estica o link por cima do cartão: tocar em qualquer lugar abre */
+a.swipe-card__open::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+}
+
+/* Carimbos que aparecem enquanto arrasta */
+.swipe-card__stamp {
+  position: absolute;
+  top: 24px;
+  z-index: 1;
+
+  padding: 6px 14px;
+
+  border: 3px solid currentColor;
+  border-radius: var(--radius-sm);
+
+  background: var(--surface);
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.swipe-card__stamp--gostei {
+  left: 20px;
+
+  color: var(--accent);
+
+  opacity: var(--gostei, 0);
+  transform: rotate(-12deg);
+}
+
+.swipe-card__stamp--nao-gostei {
+  right: 20px;
+
+  color: var(--earth);
+
+  opacity: var(--nao-gostei, 0);
+  transform: rotate(12deg);
+}
+
+/* Botões embaixo do monte */
+.deck-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+
+  margin-top: 34px;
+}
+
+.deck-actions button {
+  display: grid;
+  place-items: center;
+
+  width: 64px;
+  height: 64px;
+  padding: 0;
+
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.deck-actions button:active {
+  transform: scale(0.9);
+}
+
+.deck-actions .deck-actions__no {
+  color: var(--earth);
+}
+
+.deck-actions .deck-actions__yes {
+  border-color: var(--accent);
+
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.deck-actions .deck-actions__undo {
+  width: 46px;
+  height: 46px;
+
+  color: var(--text-muted);
+}
+
+.deck-actions button:disabled {
+  opacity: 0.35;
+
+  cursor: default;
+}
+
+/* No celular tudo cabe numa tela só, entre a barra de cima e o menu */
+@media (max-width: 600px) {
+  .explore.app {
+    display: flex;
+
+    min-height: calc(
+      100dvh - var(--top-bar-height) - env(safe-area-inset-top)
+    );
+    padding-top: 16px;
+    padding-bottom: calc(
+      var(--bottom-nav-height) + env(safe-area-inset-bottom) + 18px
+    );
+  }
+
+  .explore__main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* O ícone do menu já diz onde a pessoa está; o título fica
+     só para leitores de tela */
+  .explore__title {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+
+    clip-path: inset(50%);
+  }
+
+  .deck {
+    flex: 1;
+
+    height: auto;
+    min-height: 340px;
+    max-height: 580px;
+  }
+
+  .swipe-card {
+    padding: 28px 22px 22px;
+  }
+
+  .swipe-card h2 {
+    font-size: 30px;
+  }
+
+  .deck-actions {
+    margin-top: 28px;
+  }
+}

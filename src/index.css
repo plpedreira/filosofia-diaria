@@ -42,6 +42,10 @@
 
   --content-width: 760px;
 
+  /* Barras do celular (o menu de baixo só existe até 600px) */
+  --top-bar-height: 57px;
+  --bottom-nav-height: 58px;
+
   /* Tipografia */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-reading: "Literata", Georgia, "Times New Roman", serif;

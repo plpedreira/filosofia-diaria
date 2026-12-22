@@ -70,7 +70,6 @@ export function useFavorites(auth: AuthState) {
   async function adicionar(id: string) {
     if (favoritos.includes(id)) return;
 
-    const anterior = favoritos;
     const nova = [...favoritos, id];
     setFavoritos(nova);
 
@@ -82,13 +81,14 @@ export function useFavorites(auth: AuthState) {
     try {
       await api.favoritar(id);
     } catch (erro) {
-      setFavoritos(anterior);
+      // Desfaz só este id. No Explorar dá para curtir várias seguidas, e
+      // voltar para a lista antiga inteira apagaria as outras.
+      setFavoritos((atual) => atual.filter((favorito) => favorito !== id));
       throw erro;
     }
   }
 
   async function remover(id: string) {
-    const anterior = favoritos;
     const nova = favoritos.filter((favorito) => favorito !== id);
     setFavoritos(nova);
 
@@ -100,7 +100,7 @@ export function useFavorites(auth: AuthState) {
     try {
       await api.desfavoritar(id);
     } catch (erro) {
-      setFavoritos(anterior);
+      setFavoritos((atual) => (atual.includes(id) ? atual : [...atual, id]));
       throw erro;
     }
   }

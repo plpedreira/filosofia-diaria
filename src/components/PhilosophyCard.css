@@ -77,7 +77,7 @@
 }
 
 /* Letra capitular no primeiro parágrafo do card grande */
-.philosophy-card:not(.philosophy-card--compact) .text p:first-child::first-letter {
+.philosophy-card .text p:first-child::first-letter {
   float: left;
 
   margin: 6px 10px 0 0;
@@ -88,115 +88,6 @@
   font-size: 3.4em;
   font-weight: 600;
   line-height: 0.8;
-}
-
-
-/* =========================
-   "LER TEXTO COMPLETO" (<details> nativo do HTML)
-========================= */
-
-.read-more summary {
-  width: fit-content;
-
-  color: var(--accent);
-
-  font-size: 15px;
-  font-weight: 600;
-
-  cursor: pointer;
-}
-
-.read-more summary:hover {
-  color: var(--accent-strong);
-}
-
-.read-more[open] summary {
-  margin-bottom: 16px;
-}
-
-
-/* =========================
-   RODAPÉ DO CARD (ações extras)
-========================= */
-
-.card-footer {
-  display: flex;
-  justify-content: flex-end;
-
-  margin-top: 22px;
-  padding-top: 18px;
-
-  border-top: 1px solid var(--border);
-}
-
-.remove-button {
-  padding: 9px 16px;
-
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-
-  background: transparent;
-  color: var(--text-muted);
-
-  font-size: 14px;
-
-  cursor: pointer;
-
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.remove-button:hover {
-  border-color: var(--earth);
-  color: var(--earth);
-}
-
-
-/* =========================
-   VARIANTE COMPACTA (lista de favoritos)
-   Alinhada à esquerda, que lê melhor numa lista.
-========================= */
-
-.philosophy-card--compact {
-  padding: 26px 30px;
-
-  box-shadow: var(--shadow-sm);
-
-  transition: border-color 0.2s ease;
-}
-
-.philosophy-card--compact:hover {
-  border-color: var(--border-strong);
-}
-
-.philosophy-card--compact .tag {
-  justify-content: flex-start;
-}
-
-.philosophy-card--compact .tag::before,
-.philosophy-card--compact .tag::after {
-  display: none;
-}
-
-.philosophy-card--compact h2 {
-  margin: 8px 0 8px;
-
-  font-size: 28px;
-  text-align: left;
-}
-
-.philosophy-card--compact .resume {
-  margin: 0 0 16px;
-  max-width: none;
-
-  font-size: 17px;
-  text-align: left;
-}
-
-.philosophy-card--compact .text {
-  font-size: 16px;
-  line-height: 1.7;
 }
 
 
@@ -216,22 +107,6 @@
   .philosophy-card .text {
     font-size: 17px;
     line-height: 1.75;
-  }
-
-  .philosophy-card--compact {
-    padding: 22px;
-  }
-
-  .philosophy-card--compact h2 {
-    font-size: 24px;
-  }
-
-  .card-footer {
-    justify-content: stretch;
-  }
-
-  .remove-button {
-    width: 100%;
   }
 }
 
@@ -262,12 +137,6 @@
   margin-right: 10px;
 
   color: var(--earth);
-}
-
-.philosophy-card--compact .meta {
-  justify-content: flex-start;
-
-  margin: 0 0 12px;
 }
 
 

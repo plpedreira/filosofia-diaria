@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import PhilosophyCard from "../components/PhilosophyCard";
+import PhilosophyMiniCard from "../components/PhilosophyMiniCard";
 import { LoadError, Loading } from "../components/PageStatus";
 import type { PhilosophiesState } from "../hooks/usePhilosophies";
 import type { Philosophy } from "../types/philosophy";
@@ -43,13 +43,13 @@ function Favorites({
           <h2>Nenhuma filosofia salva ainda</h2>
 
           <p>
-            Quando uma ideia fizer sentido para você, toque em “Favoritar”.
+            Quando uma ideia fizer sentido para você, toque no coração.
             {logado
               ? " Ela fica guardada na sua conta, em qualquer aparelho."
               : " Ela fica guardada aqui, mesmo se você fechar o navegador."}
           </p>
 
-          <Link to="/">Ver a filosofia de hoje</Link>
+          <Link to="/explorar">Explorar filosofias</Link>
         </div>
       );
     }
@@ -65,20 +65,12 @@ function Favorites({
     return (
       <div className="favorites-list">
         {filosofiasFavoritas.map((philosophy) => (
-          <PhilosophyCard
+          <PhilosophyMiniCard
             key={philosophy.id}
             philosophy={philosophy}
-            tag="Favorita"
-            compact
-          >
-            <button
-              type="button"
-              className="remove-button"
-              onClick={() => onToggleFavorito(philosophy)}
-            >
-              Remover dos favoritos
-            </button>
-          </PhilosophyCard>
+            favorito
+            onToggleFavorito={onToggleFavorito}
+          />
         ))}
       </div>
     );

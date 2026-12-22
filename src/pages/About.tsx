@@ -1,6 +1,7 @@
 const funcionalidades = [
   "Uma filosofia nova a cada dia, com resumo e texto aprofundado",
-  "Navegação livre por toda a coleção de filosofias",
+  "Modo Explorar: arraste o cartão para a direita se gostou, para a esquerda se não",
+  "Recomendações de filosofias parecidas com as que você gostou",
   "Favoritos salvos no navegador, que continuam lá depois de fechar a página",
   "Modo claro e escuro, com uma interface pensada para leitura em qualquer tela",
 ];

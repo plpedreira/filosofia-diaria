@@ -1,0 +1,82 @@
+/* =========================
+   MENU DE BAIXO (celular)
+========================= */
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    /* No iPhone, sobra um espaço para a barrinha de gesto */
+    padding-bottom: env(safe-area-inset-bottom);
+
+    border-top: 1px solid var(--border);
+
+    background: var(--bg);
+  }
+
+  .bottom-nav a {
+    display: grid;
+    place-items: center;
+
+    height: var(--bottom-nav-height);
+
+    color: var(--text-muted);
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bottom-nav a.active {
+    color: var(--text);
+  }
+
+  .bottom-nav a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .bottom-nav__icon {
+    position: relative;
+
+    display: grid;
+
+    transition: transform 0.15s ease;
+  }
+
+  /* Afunda um pouco ao toque, para dar resposta na hora */
+  .bottom-nav a:active .bottom-nav__icon {
+    transform: scale(0.86);
+  }
+
+  .bottom-nav__count {
+    position: absolute;
+    top: -5px;
+    left: 16px;
+
+    display: grid;
+    place-items: center;
+
+    min-width: 10px;
+    height: 18px;
+    padding: 0 4px;
+
+    border: 2px solid var(--bg);
+    border-radius: var(--radius-pill);
+    box-sizing: content-box;
+
+    background: var(--accent);
+    color: var(--on-accent);
+
+    font-size: 11px;
+    font-weight: 700;
+  }
+}
