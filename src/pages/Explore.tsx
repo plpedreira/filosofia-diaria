@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LoadError, Loading } from "../components/PageStatus";
 import { IconeCoracao, IconeDesfazer, IconeX } from "../components/Icons";
-import SwipeCard, { SwipeCardContent, type Lado } from "../components/SwipeCard";
+import SwipeCard, { type Lado, type Situacao } from "../components/SwipeCard";
 import type { PhilosophiesState } from "../hooks/usePhilosophies";
 import type { Philosophy } from "../types/philosophy";
 import "./Explore.css";
@@ -19,8 +19,9 @@ type ExploreProps = {
   onRecuperarTodas: () => void;
 };
 
-// Tempo do cartão saindo da tela (o mesmo da transição no CSS)
-const SAIDA_MS = 240;
+// Depois disso o cartão que saiu é apagado. Um pouco mais que a
+// transição de saída no CSS, para não sumir antes de terminar.
+const SAIDA_MS = 500;
 
 // Sorteado uma vez, quando o site abre. Assim o monte muda a cada visita,
 // mas continua igual quando a pessoa lê uma filosofia e volta.
@@ -65,6 +66,12 @@ type DeckProps = Omit<ExploreProps, "estado" | "onRetry" | "sincronizando"> & {
   filosofias: Philosophy[];
 };
 
+type Saida = {
+  philosophy: Philosophy;
+  lado: Lado;
+  arremessado: boolean;
+};
+
 function Deck({
   filosofias,
   favoritos,
@@ -74,9 +81,15 @@ function Deck({
   onRecuperar,
   onRecuperarTodas,
 }: DeckProps) {
-  const [saindo, setSaindo] = useState<{ id: string; lado: Lado } | null>(null);
+  // Cartões já decididos que ainda estão voando para fora da tela.
+  // É uma lista porque dá para decidir o próximo sem esperar.
+  const [saindo, setSaindo] = useState<Saida[]>([]);
   // Última escolha, para o botão de desfazer
   const [ultima, setUltima] = useState<{ philosophy: Philosophy; lado: Lado } | null>(null);
+  // Cartão que está voltando depois de desfazer
+  const [voltando, setVoltando] = useState<{ id: string; lado: Lado } | null>(null);
+  // De 0 a 1, quanto o cartão da frente foi arrastado
+  const [arrasto, setArrasto] = useState(0);
 
   const embaralhadas = useMemo(
     () =>
@@ -85,12 +98,15 @@ function Deck({
   );
 
   // O monte é o que ainda não foi escolhido. Quando a pessoa decide, o id
-  // entra em uma das listas e o cartão sai daqui sozinho.
+  // entra em uma das listas e o próximo cartão vem para a frente.
   const [atual, proxima] = embaralhadas.filter(
-    ({ id }) => !favoritos.includes(id) && !dispensadas.includes(id)
+    ({ id }) =>
+      !favoritos.includes(id) &&
+      !dispensadas.includes(id) &&
+      !saindo.some((saida) => saida.philosophy.id === id)
   );
 
-  if (!atual) {
+  if (!atual && saindo.length === 0) {
     return (
       <div className="empty-state">
         <span aria-hidden="true">✓</span>
@@ -108,19 +124,24 @@ function Deck({
     );
   }
 
-  function decidir(lado: Lado) {
-    // Já tem um cartão saindo: espera ele terminar
-    if (saindo) return;
+  function decidir(lado: Lado, arremessado: boolean) {
+    if (!atual) return;
 
-    setSaindo({ id: atual.id, lado });
+    const philosophy = atual;
 
-    setTimeout(() => {
-      if (lado === "gostei") onToggleFavorito(atual);
-      else onDispensar(atual.id);
+    // O mais novo entra no começo: assim nenhum cartão muda de lugar na
+    // página, o que faria o navegador interromper a animação dele
+    setSaindo((lista) => [{ philosophy, lado, arremessado }, ...lista]);
+    setTimeout(
+      () => setSaindo((lista) => lista.filter((saida) => saida.philosophy !== philosophy)),
+      SAIDA_MS
+    );
 
-      setUltima({ philosophy: atual, lado });
-      setSaindo(null);
-    }, SAIDA_MS);
+    setUltima({ philosophy, lado });
+    setVoltando(null);
+
+    if (lado === "gostei") onToggleFavorito(philosophy);
+    else onDispensar(philosophy.id);
   }
 
   // Só dá para desfazer o que ainda está valendo
@@ -129,37 +150,49 @@ function Deck({
     (ultima.lado === "gostei" ? favoritos : dispensadas).includes(ultima.philosophy.id);
 
   function desfazer() {
-    if (!ultima || saindo) return;
+    if (!ultima) return;
 
-    if (ultima.lado === "gostei") onToggleFavorito(ultima.philosophy);
-    else onRecuperar(ultima.philosophy.id);
+    const { philosophy, lado } = ultima;
 
+    if (lado === "gostei") onToggleFavorito(philosophy);
+    else onRecuperar(philosophy.id);
+
+    setSaindo((lista) => lista.filter((saida) => saida.philosophy !== philosophy));
+    setVoltando({ id: philosophy.id, lado });
     setUltima(null);
+  }
+
+  // De trás para a frente, na ordem em que aparecem na tela
+  const cartas: { philosophy: Philosophy; situacao: Situacao }[] = [];
+
+  if (proxima) cartas.push({ philosophy: proxima, situacao: { tipo: "atras" } });
+  if (atual) cartas.push({ philosophy: atual, situacao: { tipo: "frente" } });
+
+  for (const { philosophy, lado, arremessado } of saindo) {
+    cartas.push({ philosophy, situacao: { tipo: "saindo", lado, arremessado } });
   }
 
   return (
     <>
       <div className="deck">
-        {proxima && (
-          <div className="swipe-card swipe-card--atras" key={proxima.id} aria-hidden="true">
-            <SwipeCardContent philosophy={proxima} />
-            <span className="swipe-card__open">Ler completa</span>
-          </div>
-        )}
-
-        <SwipeCard
-          key={atual.id}
-          philosophy={atual}
-          saindo={saindo?.id === atual.id ? saindo.lado : null}
-          onDecidir={decidir}
-        />
+        {cartas.map(({ philosophy, situacao }) => (
+          <SwipeCard
+            key={philosophy.id}
+            philosophy={philosophy}
+            situacao={situacao}
+            subida={situacao.tipo === "atras" ? arrasto : 0}
+            voltandoDe={voltando?.id === philosophy.id ? voltando.lado : null}
+            onArrastar={setArrasto}
+            onDecidir={(lado) => decidir(lado, true)}
+          />
+        ))}
       </div>
 
       <div className="deck-actions">
         <button
           type="button"
           className="deck-actions__no"
-          onClick={() => decidir("nao-gostei")}
+          onClick={() => decidir("nao-gostei", false)}
           aria-label="Não gostei"
           title="Não gostei"
         >
@@ -180,7 +213,7 @@ function Deck({
         <button
           type="button"
           className="deck-actions__yes"
-          onClick={() => decidir("gostei")}
+          onClick={() => decidir("gostei", false)}
           aria-label="Gostei"
           title="Gostei"
         >

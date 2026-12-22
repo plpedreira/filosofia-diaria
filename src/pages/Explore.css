@@ -50,36 +50,48 @@
   /* Na vertical o navegador rola a página; na horizontal quem manda é o cartão */
   touch-action: pan-y;
 
-  transform: translateX(var(--dx, 0)) rotate(var(--giro, 0deg));
-  transition:
-    transform 0.24s ease-out,
-    opacity 0.24s ease-out;
+  /* A posição (transform) vem do SwipeCard.tsx; aqui fica só o ritmo.
+     A curva passa um pouco do ponto e volta, como uma mola. */
+  will-change: transform;
+  transition: transform 0.42s cubic-bezier(0.25, 1.25, 0.4, 1);
 }
 
-/* Com o dedo na tela o cartão segue na hora, sem transição */
-.swipe-card--arrastando {
+/* Com o dedo na tela os cartões acompanham na hora, sem transição */
+.swipe-card--seguindo {
   cursor: grabbing;
 
   transition: none;
 }
 
-.swipe-card--gostei {
-  opacity: 0;
-
-  transform: translateX(120%) rotate(18deg);
+/* Saindo pelo botão: começa devagar e acelera, com o carimbo aparecendo */
+.swipe-card--saindo {
+  transition: transform 0.46s cubic-bezier(0.4, 0.1, 0.5, 1);
 }
 
-.swipe-card--nao-gostei {
-  opacity: 0;
-
-  transform: translateX(-120%) rotate(-18deg);
+/* Saindo com o dedo: já vinha em movimento, então só continua */
+.swipe-card--arremessado {
+  transition: transform 0.4s cubic-bezier(0.2, 0.6, 0.4, 1);
 }
 
-/* O próximo cartão espera atrás, um pouco menor */
-.swipe-card--atras {
-  transform: translateY(12px) scale(0.95);
+/* Desfazer: o cartão volta pelo lado em que saiu */
+.swipe-card--volta-gostei {
+  animation: voltar-da-direita 0.42s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
 
-  pointer-events: none;
+.swipe-card--volta-nao-gostei {
+  animation: voltar-da-esquerda 0.42s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes voltar-da-direita {
+  from {
+    transform: translateX(calc(50vw + 70%)) rotate(20deg);
+  }
+}
+
+@keyframes voltar-da-esquerda {
+  from {
+    transform: translateX(calc(-50vw - 70%)) rotate(-20deg);
+  }
 }
 
 .swipe-card__meta {
@@ -166,6 +178,8 @@ a.swipe-card__open::after {
 
   font-size: 20px;
   font-weight: 800;
+
+  transition: opacity 0.15s ease;
 }
 
 .swipe-card__stamp--gostei {
@@ -173,7 +187,6 @@ a.swipe-card__open::after {
 
   color: var(--accent);
 
-  opacity: var(--gostei, 0);
   transform: rotate(-12deg);
 }
 
@@ -182,7 +195,6 @@ a.swipe-card__open::after {
 
   color: var(--earth);
 
-  opacity: var(--nao-gostei, 0);
   transform: rotate(12deg);
 }
 
