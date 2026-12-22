@@ -30,6 +30,7 @@ function SwipeCard({ philosophy, saindo, onDecidir }: SwipeCardProps) {
 
   function aoEncostar(evento: PointerEvent<HTMLElement>) {
     // Ignora o segundo dedo e os outros botões do mouse
+    // (as funções abaixo também só seguem o primeiro dedo)
     if (saindo || !evento.isPrimary || evento.button !== 0) return;
 
     inicio.current = { x: evento.clientX, tempo: evento.timeStamp };
@@ -37,7 +38,7 @@ function SwipeCard({ philosophy, saindo, onDecidir }: SwipeCardProps) {
   }
 
   function aoMover(evento: PointerEvent<HTMLElement>) {
-    if (!inicio.current) return;
+    if (!inicio.current || !evento.isPrimary) return;
 
     const distancia = evento.clientX - inicio.current.x;
 
@@ -54,7 +55,7 @@ function SwipeCard({ philosophy, saindo, onDecidir }: SwipeCardProps) {
   }
 
   function aoSoltar(evento: PointerEvent<HTMLElement>) {
-    if (!inicio.current) return;
+    if (!inicio.current || !evento.isPrimary) return;
 
     const distancia = evento.clientX - inicio.current.x;
     const velocidade =

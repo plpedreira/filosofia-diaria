@@ -28,8 +28,12 @@ export function useFavorites(auth: AuthState) {
   // evita uma renderização a mais mostrando os favoritos da conta.
   const [userAnterior, setUserAnterior] = useState(userId);
 
+  // A lista da conta já chegou? Até lá, "nenhum favorito" pode ser mentira.
+  const [contaCarregada, setContaCarregada] = useState(false);
+
   if (userId !== userAnterior) {
     setUserAnterior(userId);
+    setContaCarregada(false);
 
     if (!userId) setFavoritos(carregarFavoritos());
   }
@@ -48,12 +52,18 @@ export function useFavorites(auth: AuthState) {
       .then((daConta) => {
         if (cancelado) return;
 
-        setFavoritos(daConta);
+        // Junta com o que está na tela, para não perder um favorito
+        // marcado enquanto a resposta não chegava
+        setFavoritos((atual) => [...new Set([...daConta, ...atual])]);
+        setContaCarregada(true);
         salvarFavoritos([]);
       })
       .catch(() => {
         // API fora do ar: mostra os do navegador e não apaga nada
-        if (!cancelado) setFavoritos(doNavegador);
+        if (cancelado) return;
+
+        setFavoritos(doNavegador);
+        setContaCarregada(true);
       });
 
     return () => {
@@ -105,5 +115,9 @@ export function useFavorites(auth: AuthState) {
     }
   }
 
-  return { favoritos, isFavorito, adicionar, remover };
+  // true enquanto não sabemos quem está usando ou a lista da conta não chegou
+  const sincronizando =
+    auth.status === "carregando" || (logado && !contaCarregada);
+
+  return { favoritos, sincronizando, isFavorito, adicionar, remover };
 }

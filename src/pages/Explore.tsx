@@ -11,6 +11,7 @@ type ExploreProps = {
   estado: PhilosophiesState;
   onRetry: () => void;
   favoritos: string[];
+  sincronizando: boolean;
   dispensadas: string[];
   onToggleFavorito: (philosophy: Philosophy) => void;
   onDispensar: (id: string) => void;
@@ -36,13 +37,15 @@ function posicaoNoMonte(id: string) {
   return Math.imul(numero ^ (numero >>> 15), 0x2c1b3c6d) >>> 0;
 }
 
-function Explore({ estado, onRetry, ...resto }: ExploreProps) {
+function Explore({ estado, onRetry, sincronizando, ...resto }: ExploreProps) {
   return (
     <div className="app explore">
       <main className="main explore__main">
         <h1 className="explore__title">Explorar</h1>
 
-        {estado.status === "carregando" && (
+        {/* Espera os favoritos da conta, para não mostrar o que já foi curtido */}
+        {(estado.status === "carregando" ||
+          (estado.status === "pronto" && sincronizando)) && (
           <Loading mensagem="Embaralhando as filosofias..." />
         )}
 
@@ -50,7 +53,7 @@ function Explore({ estado, onRetry, ...resto }: ExploreProps) {
           <LoadError mensagem={estado.mensagem} onRetry={onRetry} />
         )}
 
-        {estado.status === "pronto" && (
+        {estado.status === "pronto" && !sincronizando && (
           <Deck filosofias={estado.filosofias} {...resto} />
         )}
       </main>
@@ -58,7 +61,7 @@ function Explore({ estado, onRetry, ...resto }: ExploreProps) {
   );
 }
 
-type DeckProps = Omit<ExploreProps, "estado" | "onRetry"> & {
+type DeckProps = Omit<ExploreProps, "estado" | "onRetry" | "sincronizando"> & {
   filosofias: Philosophy[];
 };
 

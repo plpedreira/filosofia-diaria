@@ -18,6 +18,8 @@ function Profile({ auth, onSair, tema, onToggleTema }: ProfileProps) {
         <header className="page-heading">
           <h1>Perfil</h1>
 
+          {auth.status === "carregando" && <p>Conferindo sua conta...</p>}
+
           {auth.status === "logado" && (
             <p>
               {auth.usuario.nome}

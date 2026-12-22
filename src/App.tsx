@@ -62,7 +62,7 @@ function ConviteFavorito({
 
 function App() {
   const { auth, entrar, cadastrar, entrarComGoogle, redefinirSenha, sair } = useAuth();
-  const { favoritos, isFavorito, adicionar, remover } = useFavorites(auth);
+  const { favoritos, sincronizando, isFavorito, adicionar, remover } = useFavorites(auth);
   const { dispensadas, dispensar, recuperar, recuperarTodas } = useDispensadas();
   const { estado, tentarDeNovo } = usePhilosophies();
   const { tema, alternarTema } = useTheme();
@@ -170,6 +170,7 @@ function App() {
               estado={estado}
               onRetry={tentarDeNovo}
               favoritos={favoritos}
+              sincronizando={sincronizando}
               onToggleFavorito={alternarFavorito}
               logado={auth.status === "logado"}
             />
@@ -183,6 +184,7 @@ function App() {
               estado={estado}
               onRetry={tentarDeNovo}
               favoritos={favoritos}
+              sincronizando={sincronizando}
               dispensadas={dispensadas}
               onToggleFavorito={(philosophy) => alternarFavorito(philosophy, false)}
               onDispensar={dispensar}

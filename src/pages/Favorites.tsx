@@ -8,6 +8,8 @@ type FavoritesProps = {
   estado: PhilosophiesState;
   onRetry: () => void;
   favoritos: string[];
+  // true enquanto os favoritos da conta não chegaram
+  sincronizando: boolean;
   onToggleFavorito: (philosophy: Philosophy) => void;
   logado: boolean;
 };
@@ -16,6 +18,7 @@ function Favorites({
   estado,
   onRetry,
   favoritos,
+  sincronizando,
   onToggleFavorito,
   logado,
 }: FavoritesProps) {
@@ -32,7 +35,8 @@ function Favorites({
 
   // Sem nenhum favorito salvo, nem precisa esperar a API
   const semFavoritos =
-    favoritos.length === 0 || (estado.status === "pronto" && total === 0);
+    !sincronizando &&
+    (favoritos.length === 0 || (estado.status === "pronto" && total === 0));
 
   function renderConteudo() {
     if (semFavoritos) {
@@ -54,7 +58,10 @@ function Favorites({
       );
     }
 
-    if (estado.status === "carregando") {
+    if (
+      estado.status === "carregando" ||
+      (estado.status === "pronto" && sincronizando && total === 0)
+    ) {
       return <Loading mensagem="Buscando seus favoritos..." />;
     }
 
