@@ -1,4 +1,3 @@
-import { useState } from "react";
 import PhilosophyCard from "../components/PhilosophyCard";
 import { LoadError, Loading } from "../components/PageStatus";
 import type { PhilosophiesState } from "../hooks/usePhilosophies";
@@ -67,18 +66,11 @@ function DailyPhilosophy({
   onToggleFavorito,
 }: DailyPhilosophyProps) {
   // Quem decide a filosofia de hoje é a API (/philosophies/today).
-  // Aqui só achamos a posição dela na lista, para o "Outra filosofia"
-  // continuar a partir dela.
-  const indiceDeHoje = Math.max(
-    0,
-    filosofias.findIndex((philosophy) => philosophy.id === idDeHoje)
-  );
+  // Para ver outras, a pessoa usa o Explorar.
+  const filosofiaDeHoje =
+    filosofias.find((philosophy) => philosophy.id === idDeHoje) ?? filosofias[0];
 
-  const [indice, setIndice] = useState(indiceDeHoje);
-
-  const filosofiaAtual = filosofias[indice];
-
-  if (!filosofiaAtual) {
+  if (!filosofiaDeHoje) {
     return (
       <div className="empty-state">
         <span aria-hidden="true">?</span>
@@ -88,51 +80,25 @@ function DailyPhilosophy({
     );
   }
 
-  const estaFavoritada = isFavorito(filosofiaAtual.id);
-  const ehAFilosofiaDeHoje = indice === indiceDeHoje;
-
-  // Ao trocar de filosofia, volta ao topo para começar a leitura do início
-  function irParaTopo() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function proximaFilosofia() {
-    setIndice((indiceAtual) => (indiceAtual + 1) % filosofias.length);
-    irParaTopo();
-  }
-
-  function voltarParaHoje() {
-    setIndice(indiceDeHoje);
-    irParaTopo();
-  }
+  const estaFavoritada = isFavorito(filosofiaDeHoje.id);
 
   return (
     <section className="daily-philosophy">
       <PhilosophyCard
-        philosophy={filosofiaAtual}
-        tag={ehAFilosofiaDeHoje ? "Filosofia de hoje" : "Explorando"}
+        philosophy={filosofiaDeHoje}
+        tag="Filosofia de hoje"
       />
 
       <div className="actions">
-        <button type="button" onClick={proximaFilosofia}>
-          Outra filosofia
-        </button>
-
         <button
           type="button"
           className="favorite-button"
-          onClick={() => onToggleFavorito(filosofiaAtual)}
+          onClick={() => onToggleFavorito(filosofiaDeHoje)}
           aria-pressed={estaFavoritada}
         >
           {estaFavoritada ? "♥ Desfavoritar" : "♡ Favoritar"}
         </button>
       </div>
-
-      {!ehAFilosofiaDeHoje && (
-        <button type="button" className="link-button" onClick={voltarParaHoje}>
-          ← Voltar para a filosofia de hoje
-        </button>
-      )}
     </section>
   );
 }
