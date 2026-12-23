@@ -23,7 +23,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: FRONTEND_URL
-        value: https://filosofia-diaria.vercel.app
+        value: https://filodly.vercel.app
       # O Render gera um segredo aleatório; ninguém precisa digitar
       - key: JWT_SECRET
         generateValue: true

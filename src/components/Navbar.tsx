@@ -22,7 +22,7 @@ function Navbar({ totalFavoritos, tema, onToggleTema, auth, onSair }: NavbarProp
     <nav className="navbar">
       <Link to="/" className="navbar__logo">
         <Logo size={26} />
-        <span>Filosofia Diária</span>
+        <span>Filodly</span>
       </Link>
 
       <div className="navbar__right">

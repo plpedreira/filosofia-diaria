@@ -261,10 +261,10 @@ export async function authRoutes(app: FastifyInstance) {
           {
             para: user.email,
             nome: user.nome,
-            assunto: "Crie uma nova senha no Filosofia Diária",
-            texto: `Olá, ${primeiroNome}!\n\nRecebemos um pedido para criar uma nova senha na sua conta do Filosofia Diária. Para continuar, abra o link abaixo (ele vale por 30 minutos e só funciona uma vez):\n\n${link}\n\nSe não foi você, ignore este e-mail: sua senha continua a mesma.`,
+            assunto: "Crie uma nova senha no Filodly",
+            texto: `Olá, ${primeiroNome}!\n\nRecebemos um pedido para criar uma nova senha na sua conta do Filodly. Para continuar, abra o link abaixo (ele vale por 30 minutos e só funciona uma vez):\n\n${link}\n\nSe não foi você, ignore este e-mail: sua senha continua a mesma.`,
             html: `<p>Olá, ${escaparHtml(primeiroNome)}!</p>
-<p>Recebemos um pedido para criar uma nova senha na sua conta do <strong>Filosofia Diária</strong>.</p>
+<p>Recebemos um pedido para criar uma nova senha na sua conta do <strong>Filodly</strong>.</p>
 <p><a href="${link}">Criar nova senha</a></p>
 <p>O link vale por 30 minutos e só funciona uma vez.</p>
 <p>Se não foi você, ignore este e-mail: sua senha continua a mesma.</p>`,

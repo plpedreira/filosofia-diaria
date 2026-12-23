@@ -9,7 +9,7 @@ type PhilosophyCardProps = {
 
 function PhilosophyCard({
   philosophy,
-  tag = "Filosofia diária",
+  tag = "Filodly",
 }: PhilosophyCardProps) {
   // Cada parágrafo do texto é separado por uma linha em branco nos dados
   const paragrafos = philosophy.texto.split("\n\n");

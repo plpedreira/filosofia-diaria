@@ -1,6 +1,6 @@
-# Filosofia Diária — API
+# Filodly — API
 
-API do Filosofia Diária, feita com Node.js, TypeScript, Fastify, Prisma e PostgreSQL.
+API do Filodly, feita com Node.js, TypeScript, Fastify, Prisma e PostgreSQL.
 
 ## Como rodar
 

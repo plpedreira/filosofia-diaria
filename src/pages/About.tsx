@@ -22,10 +22,10 @@ function About() {
         <section>
           <span className="eyebrow">O projeto</span>
 
-          <h1>Sobre o Filosofia Diária</h1>
+          <h1>Sobre o Filodly</h1>
 
           <p>
-            O Filosofia Diária é um projeto criado com o objetivo de aproximar
+            O Filodly é um projeto criado com o objetivo de aproximar
             diferentes ideias e conceitos filosóficos do cotidiano. A proposta é
             apresentar uma filosofia por vez, permitindo que cada pessoa conheça
             seu significado, sua origem e diferentes formas de aplicar essas
@@ -71,7 +71,7 @@ function About() {
 
           <p>
             Sou Pedro Lucas, formado em Ciência da Computação e estudante de
-            desenvolvimento web. Criei o Filosofia Diária para aprender
+            desenvolvimento web. Criei o Filodly para aprender
             construindo algo de verdade: um site em React e TypeScript, com uma
             API em Node, banco Postgres e login, tudo publicado na nuvem. Cada
             parte do projeto foi uma chance de praticar e evoluir como

@@ -26,7 +26,7 @@ function Home({ estado, onRetry, isFavorito, onToggleFavorito }: HomeProps) {
     <div className="app">
       <header className="header">
         <span className="header__date">{formatarDataDeHoje()}</span>
-        <h1>Filosofia Diária</h1>
+        <h1>Filodly</h1>
         <p>Uma reflexão para cada dia.</p>
       </header>
 

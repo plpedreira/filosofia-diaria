@@ -36,7 +36,7 @@ export async function buscarResumo(tituloDoArtigo: string): Promise<ResumoWikipe
     {
       // A Wikipedia pede que todo cliente se identifique com um nome e um contato,
       // senão ela pode recusar com erro 429
-      headers: { "User-Agent": "FilosofiaDiaria/0.1 (https://github.com/plpedreira/filosofia-diaria)" },
+      headers: { "User-Agent": "Filodly/0.1 (https://github.com/plpedreira/filosofia-diaria)" },
       // Se ela demorar mais de 5 segundos, desistimos
       signal: AbortSignal.timeout(5000),
     },

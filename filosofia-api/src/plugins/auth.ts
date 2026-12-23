@@ -88,7 +88,7 @@ export async function registrarAuth(app: FastifyInstance) {
 
     const origem = request.headers.origin;
 
-    if (origem && origem !== env.frontendUrl) {
+    if (origem && !env.origensPermitidas.includes(origem)) {
       return reply.code(403).send({ mensagem: "Origem não permitida." });
     }
   });

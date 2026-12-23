@@ -1,4 +1,4 @@
-// Service worker do Filosofia Diária.
+// Service worker do Filodly.
 // Ele fica entre o site e a internet e guarda uma cópia do site no aparelho,
 // para o app abrir rápido e mostrar algo mesmo sem conexão.
 //
@@ -12,7 +12,7 @@
 // Ao mudar este arquivo, troque a VERSAO: o navegador instala o novo e
 // apaga o cache antigo.
 
-const VERSAO = "v1";
+const VERSAO = "v2";
 const CACHE = `filosofia-diaria-${VERSAO}`;
 
 // O mínimo para o app abrir sem internet

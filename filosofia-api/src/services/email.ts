@@ -27,7 +27,7 @@ export async function enviarEmail(email: Email, log: { info: (obj: object, msg: 
       accept: "application/json",
     },
     body: JSON.stringify({
-      sender: { name: "Filosofia Diária", email: env.emailRemetente },
+      sender: { name: "Filodly", email: env.emailRemetente },
       to: [{ email: email.para, name: email.nome }],
       subject: email.assunto,
       textContent: email.texto,

@@ -1,8 +1,8 @@
-# Filosofia Diária
+# Filodly
 
 Uma filosofia por dia, explicada com profundidade.
 
-O **Filosofia Diária** é uma aplicação web de leitura e reflexão. Todo dia ela apresenta uma filosofia, corrente ou conceito (do estoicismo ao ubuntu, do imperativo categórico ao absurdismo), com um resumo curto e um texto mais completo sobre a origem da ideia, o que ela propõe e como ela aparece na vida comum. Você pode explorar a coleção inteira e guardar suas favoritas.
+O **Filodly** é uma aplicação web de leitura e reflexão. Todo dia ela apresenta uma filosofia, corrente ou conceito (do estoicismo ao ubuntu, do imperativo categórico ao absurdismo), com um resumo curto e um texto mais completo sobre a origem da ideia, o que ela propõe e como ela aparece na vida comum. Você pode explorar a coleção inteira e guardar suas favoritas.
 
 É também um projeto de portfólio, construído por etapas, com foco em código organizado, boa experiência de leitura e uma base pronta para evoluir para fullstack.
 

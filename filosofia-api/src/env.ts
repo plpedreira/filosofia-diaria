@@ -24,9 +24,19 @@ function segredoDoJwt(): string {
   return segredo;
 }
 
+// Endereços do site no ar. O antigo continua valendo para quem já usava
+// por ele não perder o login nem os favoritos.
+const SITES_NO_AR = ["https://filodly.vercel.app", "https://filosofia-diaria.vercel.app"];
+
+const frontendUrl = obrigatoria("FRONTEND_URL");
+const producao = process.env.NODE_ENV === "production";
+
 export const env = {
   port: Number(process.env.PORT ?? 3333),
-  frontendUrl: obrigatoria("FRONTEND_URL"),
+  // Endereço principal do site, usado nos links dos e-mails
+  frontendUrl,
+  // Endereços que podem chamar a API pelo navegador (CORS e proteção CSRF)
+  origensPermitidas: producao ? [...new Set([frontendUrl, ...SITES_NO_AR])] : [frontendUrl],
   databaseUrl: obrigatoria("DATABASE_URL"),
   jwtSecret: segredoDoJwt(),
   // Opcional: sem ele, a API funciona e só o login com Google fica desligado
@@ -37,5 +47,5 @@ export const env = {
   // Endereço que aparece como remetente. Precisa estar verificado na Brevo
   emailRemetente: process.env.EMAIL_REMETENTE || null,
   // Em produção o cookie de login exige HTTPS (veja plugins/auth.ts)
-  producao: process.env.NODE_ENV === "production",
+  producao,
 };

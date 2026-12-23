@@ -24,10 +24,10 @@ export async function buildApp() {
   });
 
   // O React roda em outra porta, então o navegador bloquearia as chamadas.
-  // Aqui liberamos só o endereço do frontend. O credentials deixa o
+  // Aqui liberamos só os endereços do frontend. O credentials deixa o
   // navegador mandar e receber o cookie de login.
   await app.register(cors, {
-    origin: env.frontendUrl,
+    origin: env.origensPermitidas,
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE"],
   });

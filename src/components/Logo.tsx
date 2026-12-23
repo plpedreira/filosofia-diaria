@@ -2,7 +2,7 @@ type LogoProps = {
   size?: number;
 };
 
-// A marca do Filosofia Diária: um broto que nasce do chão.
+// A marca do Filodly: um broto que nasce do chão.
 // Uma ideia pequena que cresce um pouco a cada dia.
 // Usa currentColor, então a cor acompanha o tema automaticamente.
 function Logo({ size = 28 }: LogoProps) {
