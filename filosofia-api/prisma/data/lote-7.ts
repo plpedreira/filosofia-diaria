@@ -170,7 +170,7 @@ export const lote7: PhilosophySeed[] = [
     resumo: "Só nos tornamos nós mesmos sendo reconhecidos pelos outros.",
     corrente: "Idealismo alemão",
     autor: "Georg Wilhelm Friedrich Hegel",
-    wikipediaTitulo: "Dialética do senhor e do escravo",
+    wikipediaTitulo: "Fenomenologia do Espírito",
     texto: "Na “Fenomenologia do Espírito”, de 1807, o filósofo alemão Hegel conta uma espécie de parábola que se tornou uma das passagens mais influentes da filosofia moderna. Ela é chamada de dialética do senhor e do escravo, ou do senhor e do servo.\n\nHegel parte da ideia de que a consciência de si precisa ser reconhecida por outra consciência. Quando duas consciências se encontram, cada uma quer ser reconhecida pela outra, e isso gera uma luta. Quem prefere arriscar a vida para ser reconhecido se torna o senhor. Quem tem mais medo da morte e se submete se torna o escravo. Mas a história dá uma virada: o senhor passa a depender do trabalho do escravo e de um reconhecimento que não vale muito, pois vem de quem ele não reconhece. O escravo, por sua vez, ao trabalhar e transformar o mundo, vai formando a si mesmo e ganhando consciência de sua própria força. A passagem influenciou Marx, Sartre, Fanon e muitos outros.\n\nNo dia a dia, a dialética de Hegel mostra que ninguém se basta sozinho. Precisamos ser reconhecidos, e o reconhecimento só vale quando vem de alguém que também reconhecemos como igual. Relações baseadas em dominação acabam empobrecendo os dois lados.",
   },
   {
@@ -188,7 +188,7 @@ export const lote7: PhilosophySeed[] = [
     resumo: "Perto demais machuca, longe demais esfria.",
     corrente: "Pessimismo filosófico",
     autor: "Arthur Schopenhauer",
-    wikipediaTitulo: "Dilema do porco-espinho",
+    wikipediaTitulo: "Dilema do ouriço",
     texto: "Arthur Schopenhauer, filósofo alemão do século XIX, incluiu em seu livro “Parerga e Paralipomena”, de 1851, uma pequena fábula. Num dia de inverno, um grupo de porcos-espinhos se aproximou para se aquecer com o calor uns dos outros. Mas, quanto mais perto ficavam, mais se espetavam com os espinhos, e então se afastavam, voltando a sentir frio.\n\nDepois de se aproximarem e se afastarem várias vezes, os porcos-espinhos encontraram uma distância média, em que podiam se aquecer um pouco sem se ferir. Para Schopenhauer, é assim que funcionam as relações humanas. A solidão e o vazio nos empurram para os outros, mas os defeitos e as manias de cada um nos repelem. A boa educação e as regras de convivência seriam justamente essa distância intermediária. Schopenhauer acrescentava, com seu pessimismo de sempre, que quem tem muito calor próprio prefere ficar longe para não incomodar nem ser incomodado. Freud retomou a fábula mais tarde para falar das ambivalências afetivas.\n\nNo dia a dia, o dilema do porco-espinho ajuda a entender por que até as relações boas pedem ajustes. Família, amigos, colegas e parceiros precisam encontrar a distância certa, que pode mudar com o tempo. Respeitar o espaço do outro não é frieza: é o que permite continuar perto.",
   },
   {
@@ -242,7 +242,7 @@ export const lote7: PhilosophySeed[] = [
     resumo: "Ser fiel a si mesmo não é o mesmo que se fechar em si mesmo.",
     corrente: "Comunitarismo",
     autor: "Charles Taylor",
-    wikipediaTitulo: "Charles Taylor",
+    wikipediaTitulo: "Charles Taylor (filósofo)",
     texto: "O filósofo canadense Charles Taylor publicou em 1991 um livro chamado, em português, “A Ética da Autenticidade”. Nele, ele examina um dos grandes ideais do nosso tempo: ser autêntico, viver de acordo com quem realmente somos, e não segundo modelos impostos.\n\nTaylor reconhece que esse ideal é valioso e tem raízes profundas, em autores como Rousseau e Herder, que valorizavam a voz interior e o jeito único de cada um. Mas ele alerta para versões empobrecidas da autenticidade, que a transformam em puro individualismo: “faço o que quero porque é a minha verdade”. Para Taylor, a identidade se forma sempre em diálogo com os outros e diante de um horizonte de coisas que importam além de nós, como a natureza, a história, a comunidade ou a justiça. Escolher a si mesmo só tem sentido se algumas escolhas forem mais significativas que outras. Sem esse horizonte, a autenticidade vira capricho.\n\nNo dia a dia, a reflexão de Taylor ajuda a buscar a autenticidade sem cair no egoísmo. Ser verdadeiro consigo mesmo inclui perguntar o que realmente vale a pena e como nossas escolhas se ligam às pessoas e ao mundo à nossa volta.",
   },
   {

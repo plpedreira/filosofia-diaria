@@ -91,7 +91,7 @@ export const lote2: PhilosophySeed[] = [
     resumo: "Nem o excesso de prazer, nem a dureza consigo mesmo.",
     corrente: "Budismo",
     autor: "Sidarta Gautama",
-    wikipediaTitulo: "Caminho do meio",
+    wikipediaTitulo: "Caminho do Meio",
     texto: "Segundo a tradição budista, Sidarta Gautama nasceu príncipe e viveu cercado de luxo até descobrir a velhice, a doença e a morte. Saiu do palácio em busca de respostas e passou anos como asceta, jejuando a ponto de quase morrer. Percebeu, então, que nem o prazer sem limites nem a mortificação do corpo levavam à libertação. Esse caminho entre os dois extremos ficou conhecido como caminho do meio e aparece no primeiro sermão atribuído ao Buda.\n\nO caminho do meio não é apenas moderação. Ele se desdobra no nobre caminho óctuplo, um conjunto de práticas que envolvem compreensão, intenção, fala, ação, modo de vida, esforço, atenção e concentração corretos. A ideia de fundo é que a clareza mental depende de um corpo cuidado e de uma mente que não está nem anestesiada pelo prazer nem exausta pela autopunição. Há um paralelo interessante com o justo meio de Aristóteles, embora os dois tenham surgido em contextos bem diferentes.\n\nNo cotidiano, o caminho do meio é um bom antídoto contra a lógica do tudo ou nada: a dieta radical que dura três dias, a rotina de estudos impossível, a culpa que transforma um deslize em fracasso total. Muitas vezes, o que funciona é o esforço sustentável, feito com gentileza consigo mesmo. A corda do instrumento, dizia uma imagem budista, não pode estar frouxa demais nem esticada demais para tocar bem."
   },
   {

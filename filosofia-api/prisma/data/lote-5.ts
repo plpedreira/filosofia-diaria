@@ -107,7 +107,7 @@ export const lote5: PhilosophySeed[] = [
     resumo: "Procure seu eu e você encontrará apenas pensamentos e sensações passando.",
     corrente: "Empirismo",
     autor: "David Hume",
-    wikipediaTitulo: "Teoria do feixe",
+    wikipediaTitulo: "David Hume",
     texto: "No Tratado da Natureza Humana, David Hume fez um exercício de introspecção radical. Ele tentou encontrar, dentro de si, aquilo que os filósofos chamavam de eu, uma substância permanente por trás das experiências. O resultado foi surpreendente: sempre que olhava para dentro, encontrava alguma percepção particular, calor ou frio, amor ou ódio, prazer ou dor, mas nunca um eu separado delas.\n\nHume concluiu que o eu não passa de um feixe, ou coleção, de diferentes percepções que se sucedem com rapidez inconcebível e estão em perpétuo fluxo e movimento. Ele comparou a mente a um teatro, onde percepções entram em cena, passam, voltam e se misturam, mas advertiu que nem sequer existe um palco fixo. A sensação de identidade pessoal viria da memória e das relações de semelhança e causalidade entre essas percepções, que a imaginação costura numa história contínua. A teoria do feixe tem semelhanças notáveis com a doutrina budista do anatta, embora Hume provavelmente não a conhecesse diretamente.\n\nA ideia é desconcertante, mas pode ser libertadora. No dia a dia, ela convida a observar pensamentos e emoções como eventos que passam, e não como definições permanentes de quem somos. Uma raiva de agora não é o eu inteiro; um medo não é uma identidade. Se somos um fluxo, sempre há espaço para mudar o que está passando pela cena."
   },
   {
@@ -170,7 +170,7 @@ export const lote5: PhilosophySeed[] = [
     resumo: "Diante do imenso e do assustador, descobrimos algo grande em nós.",
     corrente: "Estética",
     autor: "Immanuel Kant",
-    wikipediaTitulo: "Sublime (filosofia)",
+    wikipediaTitulo: "Sublime (estética)",
     texto: "O belo e o sublime são duas experiências estéticas diferentes. O filósofo irlandês Edmund Burke as distinguiu em 1757, e Immanuel Kant aprofundou a distinção na Crítica da Faculdade de Julgar, de 1790. O belo agrada pela harmonia, pela forma e pela proporção, como uma flor ou uma melodia. O sublime é outra coisa: é o que nos impressiona pela grandeza ou pela força, a ponto de quase nos assustar.\n\nKant fala de dois tipos de sublime. O matemático aparece diante do que é imenso, como o céu estrelado, o oceano ou uma cordilheira, que nossa imaginação não consegue abarcar. O dinâmico aparece diante de forças avassaladoras, como uma tempestade, um vulcão ou uma cachoeira gigantesca, vistas de um lugar seguro. Num primeiro momento, sentimos nossa pequenez. Mas, logo em seguida, percebemos que temos em nós uma faculdade, a razão, capaz de pensar o infinito e de não se deixar dominar pela natureza. O sublime, para Kant, revela a grandeza da própria mente humana, que é maior que qualquer medida dos sentidos.\n\nO sublime explica por que gostamos de experiências que nos fazem sentir pequenos, como olhar o mar, subir uma montanha ou contemplar uma noite estrelada longe da cidade. No dia a dia, buscar o sublime é uma forma de renovar a perspectiva: diante do imenso, nossos problemas encolhem e algo em nós se expande."
   },
   {
@@ -179,7 +179,7 @@ export const lote5: PhilosophySeed[] = [
     resumo: "A paz entre os povos não é sonho: é um projeto que se constrói.",
     corrente: "Filosofia política",
     autor: "Immanuel Kant",
-    wikipediaTitulo: "A Paz Perpétua",
+    wikipediaTitulo: "Zum ewigen Frieden",
     texto: "Em 1795, Immanuel Kant publicou À Paz Perpétua, um pequeno tratado escrito na forma irônica de um acordo de paz entre Estados. O título vinha de uma placa de uma hospedaria holandesa que mostrava um cemitério: a única paz perpétua garantida parecia ser a dos túmulos. Kant queria mostrar que a paz entre as nações não precisa ser apenas isso, e que pode ser construída pela razão.\n\nO texto propõe artigos preliminares, como proibir tratados de paz com reservas secretas para guerras futuras, extinguir com o tempo os exércitos permanentes e não intervir à força no governo de outros Estados. Depois vêm os artigos definitivos: cada Estado deveria ter uma constituição republicana, em que os cidadãos decidem sobre a guerra, já que são eles que sofrem suas consequências; os Estados livres deveriam formar uma federação de paz; e deveria existir um direito cosmopolita de hospitalidade, que garante a qualquer estrangeiro não ser tratado como inimigo. Essas ideias inspiraram a Liga das Nações, a ONU e a teoria da paz democrática.\n\nKant sabia que a paz não chegaria por bondade espontânea, mas acreditava que instituições bem desenhadas e o interesse comum poderiam aproximá-la. No dia a dia, sua lição vale em escala menor: conflitos duradouros diminuem quando há regras claras, transparência e participação de quem é afetado pelas decisões. A paz é menos um estado de espírito e mais uma construção paciente."
   },
   {
@@ -359,7 +359,7 @@ export const lote5: PhilosophySeed[] = [
     resumo: "Ninguém nasce sábio: aprenda até com os mais simples.",
     corrente: "Filosofia egípcia antiga",
     autor: "Ptahhotep",
-    wikipediaTitulo: "Máximas de Ptahhotep",
+    wikipediaTitulo: "As Máximas de Ptaotepe",
     texto: "As Instruções de Ptahhotep são um dos textos de sabedoria mais antigos que conhecemos. Atribuídas a um vizir do Egito, isto é, um alto funcionário do faraó, que teria vivido por volta de 2400 a.C., elas chegaram até nós em papiros copiados séculos depois. O texto tem a forma de conselhos de um pai idoso ao filho que vai sucedê-lo.\n\nUma das primeiras máximas diz: não te orgulhes do teu saber; aconselha-te com o ignorante e com o sábio, porque não se alcançam os limites da arte, e nenhum artista possui a perfeição completa. Outra afirma que a boa palavra está mais escondida do que a pedra verde preciosa, e pode ser encontrada até entre as servas que trabalham no moinho. O texto aconselha a ouvir com paciência quem vem pedir algo, a não ser ganancioso, a tratar bem a família, a evitar a arrogância e a agir segundo maat, a ordem justa do mundo. Ptahhotep valoriza a fala bem medida e o silêncio na hora certa.\n\nÉ impressionante como conselhos escritos há mais de quatro mil anos continuam fazendo sentido. No dia a dia, as Instruções de Ptahhotep lembram virtudes simples e difíceis: humildade para aprender com qualquer pessoa, paciência para escutar, moderação nas palavras e generosidade com quem tem menos. A sabedoria, pelo jeito, mudou menos do que imaginamos."
   },
   {

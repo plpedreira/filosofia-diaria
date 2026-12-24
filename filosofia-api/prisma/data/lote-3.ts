@@ -206,7 +206,7 @@ export const lote3: PhilosophySeed[] = [
     resumo: "O olhar alheio nos define, mas não precisa nos aprisionar.",
     corrente: "Existencialismo",
     autor: "Jean-Paul Sartre",
-    wikipediaTitulo: "Entre Quatro Paredes",
+    wikipediaTitulo: "Huis clos",
     texto: "“O inferno são os outros” é a frase final da peça Entre Quatro Paredes, de Jean-Paul Sartre, estreada em 1944. Três personagens mortos são colocados numa sala sem espelhos, sem janelas e sem saída. Eles esperam torturadores, mas descobrem que a tortura é estar para sempre sob o olhar uns dos outros, cada um julgando e sendo julgado.\n\nA frase costuma ser lida como misantropia, mas Sartre explicou que não quis dizer que as relações com os outros são sempre ruins. Em O Ser e o Nada, ele analisa o olhar: quando alguém me olha, eu me torno objeto para essa pessoa e me vejo de fora, com vergonha ou orgulho. Precisamos dos outros para nos conhecermos, porque não temos acesso direto a como somos vistos. O inferno acontece quando dependemos tanto do julgamento alheio que deixamos de agir livremente, e nos fixamos na imagem que os outros fazem de nós. Os personagens da peça estão mortos justamente porque não podem mais mudar sua história.\n\nNa era das redes sociais, em que somos olhados e avaliados o tempo todo, a peça parece ter sido escrita ontem. No dia a dia, a ideia de Sartre convida a perceber quando a opinião dos outros virou uma prisão. Eles nos ajudam a nos ver, mas não têm a última palavra: enquanto estamos vivos, ainda podemos agir e nos reinventar."
   },
   {
@@ -404,7 +404,7 @@ export const lote3: PhilosophySeed[] = [
     resumo: "Viver entre mundos pode ser um lugar de criação.",
     corrente: "Filosofia latino-americana",
     autor: "Gloria Anzaldúa",
-    wikipediaTitulo: "Gloria Anzaldúa",
+    wikipediaTitulo: "Gloria E. Anzaldúa",
     texto: "Nepantla é uma palavra náuatle, a língua dos astecas, que significa “no meio” ou “entre”. Conta-se que, depois da conquista espanhola, indígenas usavam a palavra para descrever a situação de quem já não vivia plenamente na tradição antiga, mas também não pertencia ao mundo dos colonizadores. A escritora e pensadora chicana Gloria Anzaldúa, autora de Borderlands/La Frontera, de 1987, retomou o conceito e o transformou numa filosofia.\n\nAnzaldúa cresceu na fronteira entre o Texas e o México, entre línguas, culturas, religiões e identidades. Para ela, nepantla é o espaço de transição em que antigas certezas se desfazem e novas ainda não se formaram. Esse lugar pode ser doloroso, porque traz confusão e sensação de não pertencer a lugar nenhum. Mas também é fértil: quem vive nas fronteiras desenvolve uma consciência mestiça, capaz de lidar com contradições, de transitar entre mundos e de criar pontes. Anzaldúa via nas pessoas de nepantla possíveis mediadoras e transformadoras da cultura.\n\nTodo mundo passa por momentos de nepantla: mudar de cidade, de país, de profissão, sair de casa, viver um luto. No dia a dia, o conceito ajuda a dar nome a essa sensação de estar entre e a enxergá-la não só como crise, mas como oportunidade. Quem já esteve entre mundos costuma entender melhor os outros, e talvez seja justamente quem consegue construir pontes."
   },
   {
@@ -449,7 +449,7 @@ export const lote3: PhilosophySeed[] = [
     resumo: "A gente se acostuma rápido com o que conquista e volta a querer mais.",
     corrente: "Psicologia filosófica",
     autor: null,
-    wikipediaTitulo: "Adaptação hedônica",
+    wikipediaTitulo: "Adaptação hedónica",
     texto: "A expressão esteira hedônica foi proposta pelos psicólogos Philip Brickman e Donald Campbell em 1971. Ela descreve um fenômeno que muita gente conhece na prática: depois de uma conquista ou de uma perda, nosso nível de satisfação tende a voltar, com o tempo, para perto de onde estava antes. É como correr numa esteira: nos esforçamos muito, mas continuamos no mesmo lugar.\n\nUm aumento de salário, um carro novo ou uma casa maior trazem alegria, mas logo viram o novo normal, e passamos a desejar o próximo degrau. Estudos sobre o tema mostram que nos adaptamos com surpreendente rapidez a muitas mudanças, boas e ruins. A ideia confirma intuições filosóficas antigas. Epicuro distinguia desejos naturais e necessários de desejos vãos, que nunca se satisfazem. Os estoicos alertavam que quem depende de bens externos está sempre à mercê da sorte. Schopenhauer descreveu o pêndulo entre a dor e o tédio. A psicologia moderna deu nome e números a essa sabedoria.\n\nSe a adaptação é inevitável, algumas práticas ajudam a sair da esteira. No dia a dia, vale cultivar a gratidão pelo que já temos, investir mais em experiências e relações do que em coisas, variar pequenos prazeres para não se acostumar com eles e, sobretudo, desconfiar da promessa de que a próxima aquisição trará felicidade duradoura. A paz costuma estar menos no próximo degrau e mais em parar de correr."
   },
 ];

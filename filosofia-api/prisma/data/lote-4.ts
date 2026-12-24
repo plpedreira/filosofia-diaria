@@ -26,7 +26,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Fingir que não sabe pode ser o melhor jeito de fazer o outro pensar.",
     corrente: "Filosofia socrática",
     autor: "Sócrates",
-    wikipediaTitulo: "Ironia socrática",
+    wikipediaTitulo: "Método socrático",
     texto: "Nos diálogos de Platão, Sócrates costuma se apresentar como alguém que nada sabe e quer aprender com seus interlocutores, geralmente pessoas que se consideram especialistas: generais que falam de coragem, sacerdotes que falam de piedade, sofistas que falam de virtude. Esse modo de agir ficou conhecido como ironia socrática. A palavra grega eironeia designava algo como dissimulação, dizer menos do que se pensa.\n\nO método funciona assim: Sócrates elogia o saber do outro, pede uma definição e, com perguntas aparentemente inocentes, mostra que a definição leva a contradições. O interlocutor acaba percebendo que não sabia o que pensava saber. Esse momento de embaraço, chamado aporia, é desconfortável, mas é também o começo da verdadeira investigação. A ironia socrática caminha junto com a maiêutica: primeiro limpa o terreno das falsas certezas, depois ajuda o outro a dar à luz suas próprias ideias. Muitos se irritavam com isso, e não por acaso Sócrates acabou condenado à morte pela cidade de Atenas.\n\nA ironia socrática não é deboche nem humilhação, mas uma forma de convidar o outro a pensar por si mesmo. No dia a dia, ela pode inspirar a fazer perguntas em vez de dar respostas prontas, a tratar o interlocutor como alguém capaz de chegar sozinho às conclusões e, principalmente, a aplicar o método a si mesmo, perguntando se realmente sabemos aquilo que defendemos com tanta certeza."
   },
   {
@@ -71,7 +71,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Só nos realizamos plenamente vivendo em comunidade.",
     corrente: "Filosofia aristotélica",
     autor: "Aristóteles",
-    wikipediaTitulo: "Zoon politikon",
+    wikipediaTitulo: "Política (Aristóteles)",
     texto: "No começo da Política, Aristóteles afirma que o ser humano é, por natureza, um animal político, zoon politikon em grego. Político, aqui, vem de pólis, a cidade-Estado grega. A ideia é que vivemos naturalmente em comunidades e que só nelas conseguimos desenvolver plenamente nossas capacidades.\n\nAristóteles observa que abelhas e outros animais também vivem em grupo, mas o ser humano é político num grau maior porque tem a palavra, o logos. Outros animais têm voz para expressar dor e prazer; nós temos linguagem para discutir o que é útil e prejudicial, justo e injusto. É dessa conversa sobre o justo que nascem a família, a aldeia e a cidade. Quem vive totalmente fora da comunidade, diz Aristóteles, ou é um animal ou é um deus. Para ele, a cidade existe não só para que as pessoas sobrevivam, mas para que vivam bem, e a política é a atividade mais elevada porque organiza a vida em comum em vista do bem.\n\nNuma época de individualismo e desconfiança em relação à política, a frase de Aristóteles soa como provocação. No dia a dia, ela lembra que nossa felicidade depende de relações, instituições e decisões coletivas. Participar da vida comum, seja numa associação de bairro, numa escola ou num debate público, não é um peso extra, mas parte do que significa viver bem."
   },
   {
@@ -89,7 +89,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Da observação do mundo, a razão tenta chegar à sua causa primeira.",
     corrente: "Escolástica",
     autor: "Tomás de Aquino",
-    wikipediaTitulo: "Cinco vias",
+    wikipediaTitulo: "Existência de Deus",
     texto: "Tomás de Aquino, frade dominicano do século XIII, foi o grande responsável por unir a filosofia de Aristóteles ao pensamento cristão. Na Suma Teológica, ele apresenta cinco vias, ou caminhos, para demonstrar a existência de Deus. Ao contrário do argumento ontológico de Anselmo, que parte apenas do conceito de Deus, as cinco vias partem da observação do mundo.\n\nA primeira via parte do movimento: tudo o que se move é movido por outro, e não pode haver uma cadeia infinita, logo há um primeiro motor imóvel. A segunda parte das causas: tudo tem uma causa, e deve haver uma causa primeira. A terceira parte da contingência: as coisas poderiam não existir, então deve haver um ser necessário que explique por que existe algo. A quarta parte dos graus de perfeição: dizemos que algo é mais ou menos bom ou verdadeiro, o que pressupõe um máximo. A quinta parte da ordem da natureza: seres sem inteligência agem em vista de fins, o que indica uma inteligência ordenadora. Cada via termina com a frase “e a isso todos chamam Deus”. Filósofos como Hume e Kant criticaram esses argumentos, e o debate continua.\n\nConcorde-se ou não, as cinco vias são um exemplo de como a razão pode ir longe a partir de observações simples. No dia a dia, elas convidam a fazer a pergunta mais radical de todas: por que existe algo em vez de nada? É uma pergunta que, mesmo sem resposta definitiva, amplia o olhar."
   },
   {
@@ -116,7 +116,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Você não tem um lugar fixo: pode se tornar o que escolher.",
     corrente: "Humanismo renascentista",
     autor: "Pico della Mirandola",
-    wikipediaTitulo: "Discurso sobre a Dignidade do Homem",
+    wikipediaTitulo: "Giovanni Pico della Mirandola",
     texto: "Giovanni Pico della Mirandola foi um jovem filósofo italiano do Renascimento que, em 1486, com apenas 23 anos, preparou 900 teses para um grande debate em Roma, reunindo ideias de diversas tradições. O debate foi proibido pela Igreja, mas o discurso que ele escreveu para abri-lo se tornou um dos textos mais célebres do Renascimento, conhecido como Discurso sobre a Dignidade do Homem.\n\nNele, Pico imagina Deus criando o mundo e distribuindo a cada criatura uma natureza fixa: os anjos acima, os animais abaixo. Quando chega ao ser humano, porém, não sobra nenhum lugar definido. Então Deus diz ao homem que ele não terá forma própria nem lugar fixo, para que possa escolher o que deseja ser. Ele poderá degenerar até as formas inferiores, como os animais, ou se elevar às superiores, divinas, conforme sua vontade. A dignidade humana, para Pico, está exatamente nessa liberdade de se fazer. A ideia expressa o espírito renascentista de confiança nas capacidades humanas.\n\nO discurso de Pico antecipa temas que reapareceriam no existencialismo séculos depois. No dia a dia, ele é uma lembrança inspiradora: não estamos presos a uma natureza imutável, a um rótulo ou a um destino traçado. Com esforço, estudo e escolhas, podemos nos transformar. A liberdade é um presente e, ao mesmo tempo, uma responsabilidade: o que faremos de nós mesmos?"
   },
   {
@@ -152,7 +152,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Mente e corpo: duas realidades ou uma só?",
     corrente: "Racionalismo",
     autor: "René Descartes",
-    wikipediaTitulo: "Dualismo (filosofia da mente)",
+    wikipediaTitulo: "Dualismo mente-corpo",
     texto: "Depois de chegar à certeza do cogito, René Descartes se perguntou o que é esse eu que pensa. Sua resposta deu origem ao dualismo moderno: existem duas substâncias diferentes no mundo. A substância pensante, a mente, que não ocupa espaço e se caracteriza pelo pensamento. E a substância extensa, a matéria, que ocupa espaço e funciona como uma máquina regida por leis mecânicas.\n\nPara Descartes, o corpo humano é parte da matéria e funciona como um mecanismo, assim como os animais. A mente, porém, é algo totalmente distinto, e é ela que nos torna capazes de raciocinar, duvidar e escolher. O problema é explicar como duas coisas tão diferentes interagem: como um pensamento faz o braço se mover, ou como uma pancada no corpo provoca dor na mente? Descartes sugeriu que a interação acontecia na glândula pineal, no cérebro, mas a resposta não convenceu nem seus contemporâneos. A princesa Elisabeth da Boêmia, em cartas a ele, formulou essa objeção com precisão. O problema mente-corpo continua em aberto na filosofia e na neurociência.\n\nHoje poucos filósofos são dualistas no sentido cartesiano, mas a pergunta segue viva: a consciência é apenas atividade cerebral, ou há algo nela que escapa à explicação física? No dia a dia, o dualismo também deixou marcas culturais, como a tendência a tratar o corpo como máquina separada de quem somos. Lembrar que pensamos com o corpo e sentimos com a mente pode nos ajudar a cuidar melhor de ambos."
   },
   {
@@ -170,7 +170,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Cada ser é um espelho único de todo o universo.",
     corrente: "Racionalismo",
     autor: "Gottfried Wilhelm Leibniz",
-    wikipediaTitulo: "Monadologia",
+    wikipediaTitulo: "Mônada (filosofia)",
     texto: "Em 1714, Gottfried Wilhelm Leibniz escreveu a Monadologia, um texto curto que apresenta uma visão muito original da realidade. Para ele, os elementos últimos de tudo o que existe não são átomos materiais, mas mônadas: unidades simples, sem partes e sem extensão, que podem ser comparadas a centros de força ou de percepção.\n\nCada mônada é única e, segundo a famosa expressão de Leibniz, não tem janelas: nada entra nem sai dela. Mesmo assim, cada uma reflete o universo inteiro a partir de seu próprio ponto de vista, como um espelho vivo. Algumas mônadas têm percepções obscuras, como as que compõem as coisas inanimadas; outras, como as almas humanas, têm consciência e razão. Como elas não se comunicam diretamente, Leibniz explicou a ordem do mundo pela harmonia preestabelecida: Deus as criou de modo que suas percepções concordem perfeitamente, como relógios sincronizados desde o início.\n\nA metafísica de Leibniz é difícil de aceitar ao pé da letra, mas contém uma imagem fascinante: cada ser carrega em si uma perspectiva única sobre o todo. No dia a dia, a ideia das mônadas pode inspirar respeito pelas diferenças de ponto de vista. Cada pessoa vê o mundo de um lugar que ninguém mais ocupa, e ouvir essas perspectivas é uma forma de enxergar mais do próprio universo."
   },
   {
@@ -179,7 +179,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Ninguém deve ser forçado a crer: a consciência não se conquista à força.",
     corrente: "Liberalismo",
     autor: "John Locke",
-    wikipediaTitulo: "Carta sobre a Tolerância",
+    wikipediaTitulo: "Uma Carta Sobre Tolerância",
     texto: "Em 1689, depois de décadas de guerras religiosas na Europa, John Locke publicou a Carta sobre a Tolerância. Nela, defende que o Estado não deve impor uma religião nem perseguir quem crê de forma diferente. Para Locke, governo e igreja têm funções distintas e devem ficar separados.\n\nO governo, segundo Locke, existe para proteger bens civis: a vida, a liberdade, a saúde e as posses. A salvação das almas não é assunto do magistrado. Além disso, há um argumento decisivo: a fé verdadeira depende da convicção interior, e a força pode obrigar alguém a frequentar um templo, mas não a acreditar sinceramente. Perseguir pessoas por suas crenças é, portanto, inútil e injusto. A Carta foi um marco na história da liberdade religiosa, embora com limites que hoje nos parecem inaceitáveis: Locke não estendia plena tolerância aos ateus nem aos católicos, por razões políticas da época. Voltaire, Mill e outros ampliaram depois essa defesa da tolerância.\n\nA ideia de tolerância está na base das democracias modernas, que garantem liberdade de crença e de consciência. No dia a dia, ela vai além da religião: é a capacidade de conviver com quem pensa, vive e acredita de forma diferente, sem tentar convertê-lo à força. Tolerar não significa concordar com tudo, mas reconhecer que a convivência pacífica exige respeito pela consciência alheia."
   },
   {
@@ -188,7 +188,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Do jeito que as coisas são não se deduz como elas devem ser.",
     corrente: "Empirismo",
     autor: "David Hume",
-    wikipediaTitulo: "Problema é-deve",
+    wikipediaTitulo: "Lei de Hume",
     texto: "No Tratado da Natureza Humana, publicado entre 1739 e 1740, David Hume fez uma observação que mudou a ética. Ele notou que muitos autores começam falando de como as coisas são, descrevendo a natureza, Deus ou a sociedade, e de repente passam a dizer como as coisas devem ser, sem explicar como deram esse salto. Essa distinção ficou conhecida como o problema do é e do deve, ou guilhotina de Hume.\n\nA ideia é que afirmações de fato e afirmações de valor pertencem a categorias diferentes. Que algo seja natural, comum ou antigo não prova que seja bom. Que a maioria faça algo não prova que todos devam fazer. Para chegar a uma conclusão sobre o que devemos fazer, precisamos de pelo menos uma premissa que já seja de valor. Hume não dizia que a ética é impossível, mas que ela não pode ser deduzida apenas da descrição dos fatos. Para ele, nossos juízos morais nascem sobretudo de sentimentos, como a simpatia pelos outros. No século XX, G. E. Moore desenvolveu uma ideia parecida ao criticar a chamada falácia naturalista.\n\nA guilhotina de Hume é uma ferramenta preciosa para examinar argumentos. No dia a dia, frases como “sempre foi assim”, “é da natureza humana” ou “todo mundo faz” costumam esconder esse salto. Ao percebê-lo, podemos perguntar: certo, isso é um fato, mas por que deveria ser assim? Essa pergunta abre espaço para mudança."
   },
   {
@@ -251,7 +251,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Quem afirma algo extraordinário é quem precisa provar.",
     corrente: "Filosofia analítica",
     autor: "Bertrand Russell",
-    wikipediaTitulo: "Bule de Russell",
+    wikipediaTitulo: "Bule de chá de Russell",
     texto: "Em 1952, o filósofo britânico Bertrand Russell escreveu um artigo em que propôs uma analogia. Suponha que eu afirme que existe um bule de chá de porcelana girando em órbita ao redor do Sol, entre a Terra e Marte, tão pequeno que nenhum telescópio consegue detectá-lo. Ninguém pode provar que estou errado. Mas seria absurdo exigir que os outros acreditem só porque não podem refutar minha afirmação.\n\nO ponto de Russell é sobre o ônus da prova: quem faz uma afirmação, especialmente uma afirmação extraordinária, é quem precisa apresentar evidências. A impossibilidade de refutar algo não é motivo para aceitá-lo. Russell usou o exemplo no contexto de discussões sobre religião, argumentando que a fé em Deus não deveria ser tratada como verdade apenas por não poder ser refutada. Mas a ideia vale para muitos outros campos. Ela se relaciona com o critério de falseabilidade de Popper e com a máxima popularizada pelo astrônomo Carl Sagan: afirmações extraordinárias exigem evidências extraordinárias.\n\nNo dia a dia, o bule de Russell é uma ferramenta contra desinformação e manipulação. Quando alguém diz “prove que não é verdade”, vale lembrar que o ônus está do lado de quem afirmou. Isso não significa fechar a mente para o novo, mas pedir boas razões antes de acreditar, e aplicar o mesmo critério às nossas próprias crenças."
   },
   {
@@ -314,7 +314,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Nem tudo é o que parece: o mundo das aparências pode nos iludir.",
     corrente: "Filosofia indiana",
     autor: "Adi Shankara",
-    wikipediaTitulo: "Maia (ilusão)",
+    wikipediaTitulo: "Advaita Vedânta",
     texto: "Maya é uma palavra sânscrita com muitos sentidos, ligados a poder criador, magia e ilusão. Na filosofia indiana, sobretudo na escola do Advaita Vedanta, sistematizada por Adi Shankara por volta do século VIII, maya designa o poder que faz a realidade única e indivisível, o Brahman, aparecer como um mundo múltiplo, cheio de objetos separados e mudanças.\n\nShankara usava uma imagem famosa: no escuro, uma pessoa vê uma corda no chão e pensa que é uma cobra, e sente medo de verdade. Quando a luz chega, percebe que nunca houve cobra. Da mesma forma, sob o efeito de maya, tomamos o mundo das aparências como realidade última e nos identificamos com o corpo, os desejos e o ego. Isso não quer dizer que o mundo seja um nada absoluto: ele tem realidade prática, empírica, mas não é a verdade mais profunda. A libertação, chamada moksha, vem do conhecimento que dissolve a ilusão, como a luz que revela a corda.\n\nA ideia de maya ecoa em muitas tradições e até em filmes de ficção científica sobre realidades simuladas. No dia a dia, ela pode ser lida de modo menos metafísico: muitos de nossos medos e desejos se baseiam em aparências que não resistem a um olhar mais atento. Antes de reagir a uma cobra, vale acender a luz e verificar se não é apenas uma corda."
   },
   {
@@ -377,7 +377,7 @@ export const lote4: PhilosophySeed[] = [
     resumo: "Para muitos povos indígenas, todos os seres veem o mundo como gente.",
     corrente: "Filosofias indígenas",
     autor: "Eduardo Viveiros de Castro",
-    wikipediaTitulo: "Perspectivismo ameríndio",
+    wikipediaTitulo: "Eduardo Viveiros de Castro",
     texto: "O perspectivismo ameríndio é uma teoria proposta nos anos 1990 pelos antropólogos brasileiros Eduardo Viveiros de Castro e Tânia Stolze Lima, a partir do estudo de cosmologias de povos indígenas da Amazônia. Eles perceberam que muitos desses povos compartilham uma forma de pensar que inverte pressupostos básicos do pensamento ocidental.\n\nNo pensamento ocidental moderno, costuma-se dizer que existe uma única natureza, igual para todos, e muitas culturas, que a interpretam de formas diferentes. Em muitas cosmologias ameríndias, ocorre o contrário: todos os seres, humanos, animais e espíritos, compartilham uma mesma cultura, ou seja, veem a si mesmos como gente, com casas, festas e costumes. O que muda é o corpo, e com ele a perspectiva. A onça se vê como gente e vê o sangue que bebe como cerveja de mandioca; o que os humanos veem como lama, os porcos-do-mato veem como uma grande casa cerimonial. Viveiros de Castro chamou isso de multinaturalismo, em oposição ao multiculturalismo. O xamã é aquele que consegue transitar entre essas perspectivas.\n\nO perspectivismo é levado a sério por muitos filósofos como uma forma sofisticada de pensamento, não como crença ingênua. No dia a dia, ele convida a uma humildade radical: talvez o nosso ponto de vista seja apenas um entre muitos, e outros seres tenham mundos próprios. Essa ideia tem consequências ecológicas importantes numa época em que tratamos a natureza como simples recurso."
   },
   {

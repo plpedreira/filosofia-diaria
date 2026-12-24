@@ -26,7 +26,7 @@ export const lote8: PhilosophySeed[] = [
     resumo: "Cada ser é único de um jeito que nenhuma definição esgota.",
     corrente: "Escolástica",
     autor: "João Duns Escoto",
-    wikipediaTitulo: "Haecceidade",
+    wikipediaTitulo: "Hecceidade",
     texto: "João Duns Escoto, frade franciscano escocês que viveu entre os séculos XIII e XIV, foi um dos filósofos mais sutis da Idade Média, a ponto de receber o apelido de Doutor Sutil. Entre suas ideias mais originais está a haecceitas, palavra latina que pode ser traduzida como “istidade”, de “haec”, isto.\n\nEscoto se perguntava o que torna um indivíduo ser exatamente este indivíduo, e não outro. Duas pessoas podem ter a mesma natureza humana, e até muitas qualidades iguais, mas ainda assim são duas pessoas diferentes. Para Escoto, além da natureza comum, cada ser tem uma marca própria, a sua haecceitas, que o faz ser este aqui. Ela não é mais uma qualidade entre outras, como a cor ou a altura, e sim aquilo que faz o indivíduo ser único. Por isso, nenhuma descrição, por mais completa, consegue captar inteiramente uma pessoa ou uma coisa singular. O poeta Gerard Manley Hopkins se encantou com essa ideia e a usou para falar da beleza única de cada coisa da natureza.\n\nNo dia a dia, a haecceitas lembra que ninguém se reduz a uma lista de características. Um amigo não é substituível por outro com as mesmas qualidades. Olhar para cada pessoa e cada coisa como singular é uma forma de respeito e de encantamento.",
   },
   {
@@ -107,7 +107,7 @@ export const lote8: PhilosophySeed[] = [
     resumo: "Nada acontece sem uma razão para ser assim e não de outro modo.",
     corrente: "Racionalismo",
     autor: "Gottfried Wilhelm Leibniz",
-    wikipediaTitulo: "Princípio da razão suficiente",
+    wikipediaTitulo: "Princípio de razão suficiente",
     texto: "Gottfried Wilhelm Leibniz, filósofo e matemático alemão que viveu entre os séculos XVII e XVIII, considerava que nosso raciocínio se apoia em dois grandes princípios. Um é o da não contradição. O outro, que ele formulou com especial cuidado, é o princípio da razão suficiente.\n\nSegundo esse princípio, nada acontece sem que haja uma razão suficiente para que seja assim e não de outro modo, mesmo que muitas vezes nós não consigamos conhecer essa razão. É ele que nos faz perguntar “por quê?” diante de qualquer fato. Leibniz levou a pergunta até o limite: por que existe algo, e não nada? E por que o mundo é como é, e não diferente? Sua resposta era que a razão última está em Deus, que escolheu criar o melhor dos mundos possíveis. Mesmo quem não aceita essa conclusão reconhece a força do princípio, que está por trás da ciência, da investigação e da busca de explicações.\n\nNo dia a dia, o princípio da razão suficiente alimenta a curiosidade. Diante de algo que parece aleatório, um conflito, um sintoma, um erro que se repete, vale perguntar o que o sustenta. Nem sempre vamos descobrir, mas procurar razões costuma ser melhor do que aceitar o “foi assim porque foi”.",
   },
   {
@@ -413,7 +413,7 @@ export const lote8: PhilosophySeed[] = [
     resumo: "Cada um pode ajudar a consertar o mundo.",
     corrente: "Pensamento judaico",
     autor: null,
-    wikipediaTitulo: "Tikkun olam",
+    wikipediaTitulo: "Tikun Olam",
     texto: "Tikkun olam é uma expressão hebraica que significa conserto ou reparação do mundo. Ela aparece na Mishná, texto do judaísmo rabínico do século II, ligada a leis feitas para o bem da ordem social. No século XVI, ganhou um sentido místico com o cabalista Isaac Luria, que vivia na cidade de Safed, na Galileia.\n\nLuria contou uma imagem poderosa da criação. Deus teria enviado sua luz em vasos, mas os vasos não suportaram a intensidade e se quebraram, espalhando centelhas de luz por todo o mundo, presas entre os cacos. A tarefa humana seria recolher essas centelhas e ajudar a restaurar a unidade perdida, por meio de boas ações, orações e cumprimento dos mandamentos. Com o tempo, sobretudo no judaísmo moderno, tikkun olam passou a designar também o compromisso com a justiça social, a caridade e o cuidado com o mundo. A ideia central é que o mundo não está pronto: está quebrado, e cada pessoa tem uma parte na sua reparação.\n\nNo dia a dia, tikkun olam dá um sentido bonito aos pequenos gestos. Ajudar um vizinho, ser honesto num negócio ou cuidar de um espaço comum é recolher uma centelha. Ninguém conserta o mundo sozinho, mas ninguém está dispensado de fazer a sua parte.",
   },
   {

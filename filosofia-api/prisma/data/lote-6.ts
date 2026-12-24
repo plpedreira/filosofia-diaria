@@ -71,7 +71,7 @@ export const lote6: PhilosophySeed[] = [
     resumo: "A medida é a chave de quase tudo.",
     corrente: "Filosofia grega antiga",
     autor: null,
-    wikipediaTitulo: "Mêden ágan",
+    wikipediaTitulo: "Oráculo de Delfos",
     texto: "Mēdèn ágan, “nada em excesso”, era uma das inscrições do templo de Apolo em Delfos, ao lado de conhece-te a ti mesmo. A máxima era atribuída a um dos Sete Sábios da Grécia, geralmente Sólon, legislador de Atenas, ou Quílon de Esparta. Ela resume um ideal que atravessa toda a cultura grega: a valorização da medida, da proporção e do equilíbrio.\n\nOs gregos aplicavam esse princípio a tudo. Na arte, buscavam proporções harmoniosas nos templos e nas estátuas. Na medicina de Hipócrates, a saúde era entendida como equilíbrio entre os humores do corpo. Na ética, Aristóteles desenvolveu a ideia do justo meio entre vícios opostos. Na tragédia, o excesso de orgulho, a hybris, conduzia à ruína. Nada em excesso não significa nada em intensidade: a moderação grega não era tédio, mas a busca da quantidade certa, nem mais nem menos. Até a virtude, levada ao extremo, pode virar vício: a coragem sem medida vira temeridade, a franqueza vira grosseria, a economia vira avareza.\n\nA máxima de Delfos continua simples e difícil. No dia a dia, ela vale para trabalho e descanso, para comida e bebida, para opiniões e emoções. Também vale, curiosamente, para a própria moderação: há momentos que pedem entrega total. A sabedoria está em perceber qual medida cada situação pede."
   },
   {
@@ -161,7 +161,7 @@ export const lote6: PhilosophySeed[] = [
     resumo: "Algumas decisões não podem esperar por certeza: exigem um salto.",
     corrente: "Existencialismo",
     autor: "Søren Kierkegaard",
-    wikipediaTitulo: "Salto de fé",
+    wikipediaTitulo: "Salto da fé",
     texto: "A expressão salto de fé é associada a Søren Kierkegaard, embora ele usasse com mais frequência apenas a palavra salto. Em Temor e Tremor, de 1843, ele reconta a história bíblica de Abraão, a quem Deus pede que sacrifique o filho Isaque. Abraão obedece, mas no último momento Deus o impede. Kierkegaard se pergunta o que Abraão sentia, e conclui que nenhuma explicação racional dá conta disso.\n\nPara Kierkegaard, a fé não é uma conclusão a que se chega por argumentos, nem um sentimento confortável. É um salto sobre o abismo da incerteza, um compromisso apaixonado que a razão não pode garantir. Abraão não tinha provas, não podia explicar sua decisão a ninguém e agia em temor e tremor. Kierkegaard criticava tanto os filósofos que tentavam transformar a fé num sistema racional, como Hegel, quanto os cristãos acomodados que achavam que ser cristão era simplesmente nascer num país cristão. A verdade que importa, dizia ele, é a subjetividade: uma verdade pela qual se está disposto a viver e morrer.\n\nO salto de fé não se limita à religião. Toda grande decisão da vida, casar, ter filhos, mudar de carreira, se comprometer com uma causa, envolve um momento em que as razões acabam e é preciso escolher sem garantias. No dia a dia, Kierkegaard lembra que esperar por certeza absoluta pode significar nunca viver de verdade. Às vezes, é preciso pular."
   },
   {
@@ -224,7 +224,7 @@ export const lote6: PhilosophySeed[] = [
     resumo: "As histórias que prometiam explicar tudo perderam a credibilidade.",
     corrente: "Pós-modernismo",
     autor: "Jean-François Lyotard",
-    wikipediaTitulo: "A Condição Pós-Moderna",
+    wikipediaTitulo: "A condição pós-moderna",
     texto: "Em 1979, o filósofo francês Jean-François Lyotard publicou A Condição Pós-Moderna, um relatório sobre o saber nas sociedades mais desenvolvidas encomendado pelo governo de Quebec. O livro popularizou o termo pós-moderno e propôs uma definição curta: a pós-modernidade é a incredulidade em relação às metanarrativas.\n\nMetanarrativas, ou grandes narrativas, são as histórias abrangentes que a modernidade contou para dar sentido e legitimidade ao conhecimento e à política. A narrativa iluminista da emancipação da humanidade pela razão. A narrativa hegeliana do espírito que se realiza na história. A narrativa marxista da libertação do proletariado. A narrativa do progresso científico e econômico rumo à felicidade geral. Para Lyotard, depois das guerras mundiais, dos totalitarismos e das crises do século XX, essas histórias perderam a força de convencimento. No lugar delas, surge uma multiplicidade de pequenas narrativas, jogos de linguagem locais, sem uma régua comum que as unifique. O saber passa a ser legitimado cada vez mais pela eficiência e pelo desempenho.\n\nA tese de Lyotard é discutida até hoje: alguns a veem como lucidez, outros como relativismo perigoso. No dia a dia, ela convida a desconfiar de explicações que prometem dar conta de tudo e a valorizar as histórias particulares, as vozes locais e as experiências concretas. Também deixa uma pergunta: sem grandes narrativas, o que nos une?"
   },
   {
@@ -233,7 +233,7 @@ export const lote6: PhilosophySeed[] = [
     resumo: "Você se ligaria a uma máquina que simula uma vida perfeita?",
     corrente: "Ética",
     autor: "Robert Nozick",
-    wikipediaTitulo: "Máquina de experiências",
+    wikipediaTitulo: "Robert Nozick",
     texto: "Em 1974, no livro Anarquia, Estado e Utopia, o filósofo americano Robert Nozick propôs um experimento mental. Imagine que neurocientistas criaram uma máquina capaz de dar qualquer experiência que você deseje. Você poderia sentir que está escrevendo um grande romance, fazendo amigos, vivendo um grande amor ou ganhando um prêmio. Na verdade, estaria flutuando num tanque, com eletrodos no cérebro. Você se ligaria a essa máquina pelo resto da vida?\n\nA maioria das pessoas responde que não. Para Nozick, essa recusa mostra algo importante: não queremos apenas ter experiências agradáveis. Queremos fazer coisas de verdade, e não só ter a sensação de fazê-las. Queremos ser certo tipo de pessoa, e não um corpo boiando num tanque. E queremos contato com uma realidade mais profunda do que a construída artificialmente. O experimento é usado contra o hedonismo, a tese de que só o prazer importa: se só o prazer importasse, a máquina seria a escolha óbvia. Alguns críticos respondem que nossa recusa vem apenas do apego ao que conhecemos, ou do medo de que a máquina falhe.\n\nCom realidade virtual, redes sociais e entretenimento infinito, a máquina de Nozick parece menos ficção do que antes. No dia a dia, a pergunta continua valendo: quanto da nossa vida queremos viver de verdade, com seus riscos e frustrações, e quanto aceitamos trocar por experiências simuladas e confortáveis?"
   },
   {
@@ -404,7 +404,7 @@ export const lote6: PhilosophySeed[] = [
     resumo: "Saber como algo é não basta para saber se ele é bom.",
     corrente: "Filosofia analítica",
     autor: "G. E. Moore",
-    wikipediaTitulo: "Falácia naturalista",
+    wikipediaTitulo: "George Edward Moore",
     texto: "O filósofo inglês G. E. Moore publicou em 1903 o livro “Principia Ethica”, que marcou a ética do século XX. Nele, Moore deu nome a um erro que, segundo ele, muitos filósofos cometiam: a falácia naturalista, que consiste em definir o bem por meio de alguma propriedade natural, como o prazer, o que é desejado ou o que favorece a evolução.\n\nPara mostrar o erro, Moore criou o argumento da questão em aberto. Suponha que alguém diga que bom significa “aquilo que dá prazer”. Se fosse só uma definição, perguntar “isto dá prazer, mas é bom?” seria tão vazio quanto perguntar “este homem é solteiro, mas é não casado?”. Só que a primeira pergunta continua fazendo sentido, o que indica que bom e prazeroso não são a mesma coisa. Para Moore, o bem é uma qualidade simples, que não se reduz a nenhuma outra. A expressão hoje também é usada num sentido mais amplo, para o erro de concluir que algo é certo só porque é natural.\n\nNo dia a dia, a falácia naturalista aparece em frases como “é natural, então é bom” ou “sempre foi assim, então deve ser assim”. Muitas coisas naturais são perigosas, e muitas boas são invenções humanas. Separar a pergunta sobre como as coisas são da pergunta sobre como deveriam ser ajuda a pensar com mais clareza.",
   },
   {
@@ -413,7 +413,7 @@ export const lote6: PhilosophySeed[] = [
     resumo: "Antes de criticar, entenda o outro na sua melhor versão.",
     corrente: "Filosofia da linguagem",
     autor: "Donald Davidson",
-    wikipediaTitulo: "Princípio da caridade",
+    wikipediaTitulo: "Princípio de caridade",
     texto: "O princípio da caridade ganhou esse nome no fim dos anos 1950 e se tornou central na obra dos filósofos americanos W. V. O. Quine e Donald Davidson. Eles se perguntavam como é possível entender alguém que fala uma língua totalmente desconhecida, sem dicionário e sem tradutor.\n\nA resposta de Davidson era que, para interpretar alguém, precisamos supor que a maior parte do que ele acredita é verdadeira e que ele raciocina de modo mais ou menos coerente. Se eu atribuo a uma pessoa crenças absurdas a cada frase, o mais provável é que eu esteja traduzindo mal, e não que ela seja louca. Essa caridade não é bondade, e sim uma condição para que a comunicação funcione. Com o tempo, a ideia passou a ser usada também em debates: ao discutir com alguém, devemos reconstruir o argumento dele na forma mais forte e razoável, e só então avaliá-lo.\n\nNo dia a dia, o princípio da caridade é o oposto do espantalho, que é atacar uma versão distorcida do que o outro disse. Em uma discussão, vale perguntar: qual é a leitura mais sensata do que essa pessoa quis dizer? Muitas brigas acabam quando descobrimos que discordávamos menos do que pensávamos.",
   },
   {
