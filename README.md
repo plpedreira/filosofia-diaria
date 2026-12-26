@@ -1,147 +1,169 @@
+<div align="center">
+
+<img src="public/favicon.svg" alt="Logo do Filodly: um broto nascendo do chão" width="96" />
+
 # Filodly
 
-Uma filosofia por dia, explicada com profundidade.
+**Uma filosofia por dia, explicada com profundidade.**
 
-O **Filodly** é uma aplicação web de leitura e reflexão. Todo dia ela apresenta uma filosofia, corrente ou conceito (do estoicismo ao ubuntu, do imperativo categórico ao absurdismo), com um resumo curto e um texto mais completo sobre a origem da ideia, o que ela propõe e como ela aparece na vida comum. Você pode explorar a coleção inteira e guardar suas favoritas.
+[**Abrir o site**](https://filodly.vercel.app) · [Funcionalidades](#funcionalidades) · [Por dentro](#por-dentro) · [Como rodar](#como-rodar) · [API](filosofia-api)
 
-É também um projeto de portfólio, construído por etapas, com foco em código organizado, boa experiência de leitura e uma base pronta para evoluir para fullstack.
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_8-646CFF?logo=vite&logoColor=white)
+![Fastify](https://img.shields.io/badge/Fastify-000000?logo=fastify&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+
+</div>
+
+Do estoicismo ao ubuntu, do imperativo categórico ao absurdismo: todo dia o Filodly apresenta uma ideia diferente. Cada uma tem um resumo de uma frase e um texto que conta de onde ela veio, o que propõe e como aparece na vida comum.
+
+São **365 filosofias**, uma para cada dia do ano. É um projeto fullstack: site em React, API própria em Fastify e banco PostgreSQL.
+
+> A API usa um plano gratuito e dorme quando ninguém acessa. Se a primeira visita demorar uns 30 segundos, é ela acordando.
 
 ## Funcionalidades
 
-- **Filosofia do dia:** muda automaticamente a cada dia do ano.
-- **Exploração:** botão para ver outra filosofia e voltar para a de hoje.
-- **Favoritos:** salve e remova filosofias. A lista fica guardada no navegador (localStorage) e continua lá depois de fechar a página.
-- **Notificações:** um aviso discreto confirma quando algo é adicionado ou removido dos favoritos.
-- **Página de favoritos:** lista compacta, com o texto completo recolhido e um estado vazio que orienta o primeiro uso.
-- **Página Sobre:** a proposta do projeto e quem o desenvolve.
-- **Página 404** para rotas que não existem.
-- **Modo claro e escuro:** segue a preferência do sistema na primeira visita, e a escolha feita no botão da navbar fica salva.
-- **Responsivo:** pensado para celular, tablet e desktop, com tipografia serifada confortável para leitura.
-- **Coleção vinda da API:** as filosofias ficam no banco e chegam pela API, cada uma com a corrente e o autor ligados a ela.
-- **Saiba mais:** um resumo do artigo da Wikipedia em português, buscado só quando você clica.
-- **Carregando e erro:** enquanto a API responde aparece um aviso, e se ela falhar dá para tentar de novo.
+- **Filosofia do dia:** a mesma para todo mundo, e muda à meia-noite de Brasília.
+- **Explorar:** um monte de cartões para arrastar. Para a direita vai para os favoritos, para a esquerda sai da frente, e dá para desfazer.
+- **Relacionadas:** no fim de cada filosofia, outras quatro com ideias parecidas.
+- **Favoritos com ou sem conta:** sem conta, ficam no navegador. Ao entrar, vão junto para a conta e aparecem em qualquer aparelho.
+- **Conta:** entre com e-mail e senha ou com o Google.
+- **Saiba mais:** resumo do artigo da Wikipedia em português, buscado só quando você pede.
+- **Instalável (PWA):** dá para colocar na tela inicial do celular, com menu próprio de aplicativo.
+- **Modo claro e escuro:** segue o sistema na primeira visita e depois lembra a sua escolha.
 
-## Identidade visual
+## Por dentro
 
-Inspirada na natureza e na experiência de ler um livro:
+```mermaid
+flowchart LR
+    N[Navegador<br/>React + Vite] -->|/api| V[Vercel]
+    V -->|repassa| A[API Fastify<br/>Render]
+    A -->|Prisma| B[(PostgreSQL<br/>Neon)]
+    A --> W[Wikipedia]
+    A --> E[Brevo<br/>e-mails]
+```
 
-- **Modo claro** em tons de papel, musgo e argila; **modo escuro** como uma floresta à noite.
-- **Fraunces** nos títulos e **Literata** nos textos longos, as duas do Google Fonts.
-- **Logo:** um broto nascendo do chão, uma ideia pequena que cresce um pouco a cada dia.
-- Contraste de cores dentro do padrão WCAG AA nos dois temas.
+| Parte | Tecnologias |
+| --- | --- |
+| Site | React 19, TypeScript, Vite, React Router, CSS puro |
+| API | Node.js, TypeScript, Fastify, Prisma |
+| Banco | PostgreSQL (Docker no desenvolvimento, Neon em produção) |
+| Hospedagem | Vercel (site) e Render (API) |
 
-## Tecnologias
+Nenhuma biblioteca de interface, de estado ou de gestos. O arrastar dos cartões, os temas e os avisos foram feitos com React e CSS.
 
-- React 19
-- TypeScript
-- Vite
-- React Router
-- CSS puro, com variáveis para o tema
-- localStorage
+### Decisões que valem destacar
 
-Nenhuma biblioteca de UI ou de estado: tudo foi feito com React e CSS.
+**Relacionadas sem IA e sem servidor.** A semelhança entre os textos é calculada no próprio navegador com TF-IDF: palavras raras em comum pesam mais, e corrente e autor iguais somam pontos. O código está em [`relacionadas.ts`](src/services/relacionadas.ts).
+
+**O coração responde na hora.** A tela muda antes de a API confirmar. Se ela recusar, só aquele favorito é desfeito, sem mexer nos outros. O código está em [`useFavorites.ts`](src/hooks/useFavorites.ts).
+
+**Site e API no mesmo domínio.** A Vercel repassa `/api` para o Render. Assim o cookie de login é do próprio site, e navegadores que bloqueiam cookies de terceiros não atrapalham.
+
+**Login levado a sério.**
+- A sessão é um JWT em cookie `httpOnly`, que o JavaScript da página não consegue ler.
+- As senhas são guardadas como hash, com scrypt e sal.
+- Há limite de tentativas por IP e por conta.
+- O link de nova senha vale 30 minutos, funciona uma vez e derruba as sessões abertas.
+
+**Feito para ler.** A paleta vem do papel, do musgo e da argila, e o modo escuro lembra uma floresta à noite. Os títulos usam Fraunces, os textos longos usam Literata, e as animações diminuem para quem pede menos movimento no sistema.
 
 ## Como rodar
 
-Você precisa do Node.js 20.19+ ou 22.12+ (exigência do Vite 8).
+Você precisa do **Node.js 22.12+** e do **Docker**.
 
-O front busca as filosofias na API, então ela precisa estar rodando. Siga o README de [`filosofia-api`](filosofia-api) e depois, na raiz do projeto:
+**1. API e banco**
+
+```bash
+git clone https://github.com/plpedreira/filodly.git
+cd filodly/filosofia-api
+
+cp .env.example .env     # depois troque o JWT_SECRET
+docker compose up -d     # sobe o PostgreSQL
+npm install
+npm run db:migrate       # cria as tabelas
+npm run db:seed          # coloca as 365 filosofias no banco
+npm run dev              # http://localhost:3333
+```
+
+**2. Site**, em outro terminal, na raiz do projeto:
 
 ```bash
 npm install
-npm run dev
+npm run dev              # http://localhost:5173
 ```
 
-Por padrão o front procura a API em `http://localhost:3333`. Para usar outro endereço, copie o `.env.example` para `.env` e mude o `VITE_API_URL`.
+O site já procura a API em `http://localhost:3333`. O login com Google e o envio de e-mails são opcionais: sem eles, o resto funciona, e o link de nova senha aparece no log da API.
 
-Outros comandos:
+<details>
+<summary><strong>Variáveis de ambiente do site</strong></summary>
+
+<br/>
+
+| Variável | Para que serve |
+| --- | --- |
+| `VITE_API_URL` | Endereço da API. Em produção é `/api` |
+| `VITE_GOOGLE_CLIENT_ID` | Liga o botão do Google. Use o mesmo valor do `GOOGLE_CLIENT_ID` da API |
+
+No Google Cloud, cadastre o endereço do site terminado em `/entrar` nos "URIs de redirecionamento autorizados".
+
+As variáveis da API estão explicadas no [`.env.example`](filosofia-api/.env.example) dela.
+
+</details>
+
+<details>
+<summary><strong>Outros comandos</strong></summary>
+
+<br/>
 
 ```bash
-npm run build    # gera a versão de produção em dist/
-npm run preview  # serve a versão de produção localmente
-npm run lint     # verifica o código com ESLint
+npm run build      # gera a versão de produção em dist/
+npm run preview    # serve essa versão localmente
+npm run lint       # verifica o código com ESLint
 ```
 
-## Estrutura
+</details>
+
+<details>
+<summary><strong>Estrutura de pastas</strong></summary>
+
+<br/>
 
 ```
-src/
-├── components/
-│   ├── Logo.tsx              # marca do projeto (SVG)
-│   ├── Navbar.tsx            # navegação, contador de favoritos e tema
-│   ├── ScrollToTop.tsx       # volta ao topo ao trocar de página
-│   ├── ThemeToggle.tsx       # botão de modo claro/escuro
-│   ├── PageStatus.tsx        # telas de carregando e de erro
-│   ├── PhilosophyCard.tsx    # card de uma filosofia (normal e compacto)
-│   ├── PhilosophyCard.css
-│   ├── SaibaMais.tsx         # resumo da Wikipedia, sob demanda
-│   └── Toast.tsx             # notificação de favoritar e desfavoritar
-├── hooks/
-│   ├── useFavorites.ts       # estado dos favoritos
-│   ├── usePhilosophies.ts    # busca a coleção e a filosofia de hoje na API
-│   └── useTheme.ts           # modo claro/escuro
-├── pages/
-│   ├── Home.tsx
-│   ├── Favorites.tsx
-│   ├── About.tsx
-│   └── NotFound.tsx
-├── services/
-│   ├── api.ts                # chamadas à API (endereço vem do VITE_API_URL)
-│   └── favoritesStorage.ts   # onde os favoritos são lidos e salvos
-├── types/
-│   ├── philosophy.ts
-│   └── toast.ts
-├── App.tsx                   # rotas e estado compartilhado
-├── App.css                   # layout e estilos das páginas
-├── index.css                 # temas claro e escuro (variáveis) e base
-└── main.tsx
+├── src/
+│   ├── components/   # peças da interface: cartões, menus, avisos
+│   ├── hooks/        # conta, favoritos, coleção e tema
+│   ├── pages/        # uma por rota
+│   ├── services/     # API, armazenamento local, relacionadas
+│   └── types/
+├── public/           # ícones, manifesto e service worker
+├── filosofia-api/
+│   ├── prisma/       # tabelas, migrations e os textos das filosofias
+│   └── src/          # rotas, login e serviços externos
+├── vercel.json       # repasse do /api e cabeçalhos de segurança
+└── render.yaml       # receita da API no Render
 ```
 
-**Decisões que vale destacar:**
+</details>
 
-- Cada filosofia tem um `id` fixo (`"amor-fati"`), e os favoritos guardam esse id, não a posição no array. Assim, adicionar ou reordenar filosofias não bagunça os favoritos salvos.
-- Toda chamada à API passa por `services/api.ts`. Os favoritos de quem não entrou ficam no localStorage (`services/favoritesStorage.ts`); de quem entrou, na conta. O hook `useFavorites` decide onde salvar, e as páginas não precisam saber.
-- No login, os favoritos que estavam só no navegador são levados para a conta, então ninguém perde o que já tinha salvo.
-- A coleção é buscada uma vez só, no `App`, e compartilhada entre as páginas. Quem decide a filosofia de hoje é a API (`/philosophies/today`).
-- As cores ficam em variáveis CSS no `index.css`. O modo escuro só redefine essas variáveis em `[data-theme="dark"]`, sem duplicar nenhum estilo.
-- Um pequeno script no `index.html` aplica o tema antes de o React carregar, para a página não piscar na cor errada.
-
-## Deploy
-
-Em produção, defina `VITE_API_URL` com o endereço público da API nas variáveis de ambiente da Vercel ou da Netlify, e coloque o endereço do site no `FRONTEND_URL` da API (para o CORS liberar). Para o login com Google, defina também `VITE_GOOGLE_CLIENT_ID` e adicione o endereço do site nas "Origens JavaScript autorizadas" do Client ID no Google Cloud.
-
-Como a navegação usa rotas no navegador (`/favoritos`, `/sobre`), o servidor precisa devolver o `index.html` para qualquer caminho, senão atualizar a página numa dessas rotas dá 404. O projeto já vem configurado para isso:
-
-- **Vercel:** `vercel.json` reescreve qualquer caminho para `/index.html`.
-- **Netlify:** `public/_redirects` (copiado para `dist/` no build) faz o mesmo com a linha `/* /index.html 200`.
-
-## Backend (`filosofia-api/`)
-
-A API do projeto fica na pasta [`filosofia-api`](filosofia-api), com README próprio explicando como rodar.
-
-- Node.js, TypeScript e Fastify
-- PostgreSQL com Prisma, rodando no Docker
-- Filosofias guardadas no banco, com corrente, autor e um "saiba mais" puxado da Wikipedia em português
-- Rotas: `/philosophies`, `/philosophies/today`, `/philosophies/:id` e `/philosophies/:id/saiba-mais`
-- Conta com e-mail e senha ou Google, login num cookie `httpOnly` (JWT) e favoritos salvos por usuário
+As rotas e os detalhes do backend estão no [README da API](filosofia-api).
 
 ## Próximos passos
 
-- [x] API REST com Node.js, TypeScript e Fastify
-- [x] Banco PostgreSQL com Prisma
-- [x] Docker para o banco de dados
-- [x] Coleção com 365 filosofias, uma para cada dia do ano
-- [x] Cadastro, login (e-mail ou Google) e favoritos por usuário
-- [x] Frontend consumindo a API em vez dos dados estáticos
+- [x] 365 filosofias, uma para cada dia do ano
+- [x] API, banco de dados e contas
+- [x] Explorar com cartões e filosofias relacionadas
+- [x] Instalar no celular como aplicativo
 - [ ] Explicações com inteligência artificial
 
 ## Autor
 
-Feito por **Pedro Lucas**.
+Feito por **Pedro Lucas Araujo Pedreira**.
 
-- GitHub: [plpedreira](https://github.com/plpedreira)
-- LinkedIn: [Pedro Lucas Araujo Pedreira](https://www.linkedin.com/in/pedro-lucas-araujo-pedreira-7b0b9b261/)
+[GitHub](https://github.com/plpedreira) · [LinkedIn](https://www.linkedin.com/in/pedro-lucas-araujo-pedreira-7b0b9b261/)
 
 ## Licença
 
-Todos os direitos reservados. Veja o arquivo [LICENSE](LICENSE).
+Todos os direitos reservados. O código está aqui para ser lido, não para ser reutilizado sem autorização. Veja o arquivo [LICENSE](LICENSE).
